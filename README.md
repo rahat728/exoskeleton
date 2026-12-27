@@ -1,10 +1,16 @@
 # Exoskeleton
 
+Active flex-sensor-based assistive hand exoskeleton for stroke rehabilitation (Group 05, MTE 4108, KUET).
+
+**Project website:** [`website/`](website/README.md) — Next.js multi-page site (design, electronics, ROS 2 / RViz simulation, results, demo videos, team, downloads). See [website/README.md](website/README.md) to build locally; GitHub Pages deploys automatically on push to `main`.
+
+---
+
 URDF and meshes for an exoskeleton hand, plus ESP32 WebUI sketch and ROS 2 bridge.
 
 ## ESP32 Sketch
 - Upload `sketch_sep14a_copy_20261004192038.ino` to ESP32 with Adafruit PWMServoDriver library.
-- Set Wi-Fi SSID/PASSWORD in sketch (KPS/kachra.polash). 
+- Set your own Wi-Fi SSID/PASSWORD in the sketch. 
 - Gets IP (serial monitor). Web UI at `http://<ESP32-IP>/` with sliders for 5 fingers, Center/Auto/Stop.
 - API:
   - `GET /command?cmd=CENTER` -> center all
