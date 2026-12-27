@@ -95,6 +95,11 @@ export default function Home() {
               <h3>Demo & Results</h3>
               <p>Real-time control videos, flex-sensor calibration, response time, and feasibility test.</p>
             </Link>
+            <Link className="card card-link" href="/paper-guide">
+              <div className="tag">Writing</div>
+              <h3>Conference Paper Guide</h3>
+              <p>Step-by-step guide for writing an IEEE-style conference paper from this project.</p>
+            </Link>
             <Link className="card card-link" href="/team">
               <div className="tag">People</div>
               <h3>Team & Course</h3>
