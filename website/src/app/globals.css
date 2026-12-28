@@ -167,6 +167,19 @@ tr:last-child td { border-bottom: 0; }
 .paper-columns { columns: 2; column-gap: 24px; column-rule: 0.6px solid #c4c4c4; }
 .paper-columns.paper-one-col { columns: 1; column-rule: none; }
 .paper-columns p { margin: 0 0 9px; orphans: 3; widows: 3; }
+.paper-abstract { margin-bottom: 12px; font-size: 12.5px; line-height: 1.4; }
+.paper-p { margin: 0 0 9px; }
+.paper-ref { margin: 0 0 5px; font-size: 10.5px; line-height: 1.35; text-indent: -1.4em; padding-left: 1.4em; text-align: left; }
+.pg-paper-stack { display: grid; gap: 36px; }
+.pg-companion { max-width: 900px; margin: 12px auto 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.pg-companion h4 { font-size: 0.8rem; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.pg-companion-grid { display: grid; gap: 14px; align-items: start; }
+@media (min-width: 680px) { .pg-companion-grid { grid-template-columns: 260px 1fr; } }
+.pg-companion-grid img { width: 100%; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.pg-companion p { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+.pg-companion figcaption { font-size: 0.78rem; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+.pg-companion table { width: 100%; min-width: 0; font-size: 0.8rem; }
+.pg-companion th, .pg-companion td { padding: 6px 8px; font-size: 0.8rem; }
 .paper-h { font-size: 11.5px; font-weight: 700; text-align: center; letter-spacing: .05em; text-transform: uppercase; margin: 12px 0 7px; break-after: avoid; color: #000; }
 .paper-subh { display: block; font-size: 12px; font-weight: 700; color: #000; margin-bottom: 3px; }
 .paper-venue-inline { font-size: 10.5px; font-style: italic; color: #444; text-align: center; margin: 0 0 9px; }

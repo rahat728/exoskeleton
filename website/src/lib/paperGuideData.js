@@ -1,7 +1,28 @@
 // Section-by-section data for the paper guide.
-// "project" examples are adapted from Report/Group-05.pdf, IEEE_Report_Hand_Exoskeleton_Group5.pdf,
-// and verified project pages/code. "paper" examples are real excerpts from published papers,
-// quoted with source links; no invented citations or fabricated quotes.
+// "project" examples are generated from conferencePaper.js (single source of truth
+// for the complete conference paper draft shown at /paper).
+// "paper" examples are real verbatim excerpts from published papers with IEEE-format
+// citations and DOI/URL links; no invented citations or fabricated quotes.
+
+import {
+  PAPER_CONTENT,
+  PAPER_META,
+  SECTION_COMPANIONS,
+} from "./conferencePaper";
+
+const paperSection = (key) => PAPER_CONTENT.filter((el) => el.section === key);
+
+function projectExample({ sectionKey, venue, evidenceNote, extraElements = [] }) {
+  return {
+    kicker: "Example 1 - This project (exact excerpt from the conference paper)",
+    paperTitle: PAPER_META.title,
+    venue,
+    elements: [...paperSection(sectionKey), ...extraElements],
+    evidenceNote,
+  };
+}
+
+const fig2 = PAPER_CONTENT.find((el) => el.type === "figure" && el.key === "fig2");
 
 export const sections = [
   {
@@ -17,37 +38,18 @@ export const sections = [
     ],
     evidence: [
       "Final author list, affiliations, and emails.",
-      "One strong prototype/assembly figure (Fig. 1) that shows the title's claims visually.",
+      "One strong prototype/assembly figure with a standalone caption that shows the title's claims visually.",
       "Title-to-requirements check: every noun in the title (e.g., 'flex sensor', 'five-finger', 'low-cost') must be justified in the paper.",
     ],
     evidenceHow:
-      "Export a clean prototype photo or CAD render at >= 300 dpi; write a standalone caption (Fig. 1) that states what is shown and its key parameters.",
-    project: {
-      kicker: "Example 1 - This project (paper-style render)",
-      paperTitle: "Active Flex Sensor-Based Assistive Hand Exoskeleton for Stroke Rehabilitation",
-      authors:
-        "Asifuzzaman Rahat, Kazi Ayatullah, Bishwajit Paul, Nafis Fuad, and Arnob Roy, Group 05",
-      affiliation:
-        "Department of Mechatronics Engineering, Khulna University of Engineering and Technology (KUET), Khulna, Bangladesh",
-      venue: "MTE 4108 Sessional on Design of Mechatronics System - Project Report, 2026",
-      isTitlePage: true,
-      blocks: [
-        {
-          heading: "Author note",
-          paragraphs: [
-            "Supervised by Dr. Asief Javed and Mahib Tanvir, Assistant Professors, Department of Mechatronics Engineering, KUET. Source: Report/Group-05.pdf (cover page).",
-          ],
-        },
-      ],
-      evidence: {
-        type: "figure",
-        src: "/images/hand-skeleton.jpg",
-        caption:
-          "Fig. 1. Assembled 3D-printed PLA five-finger hand exoskeleton with wrist-strap base and one MG90S servo per finger driving the linkage.",
-      },
+      "Export a clean prototype photo or CAD render at >= 300 dpi; write a standalone caption (Fig. n) that states what is shown and its key parameters.",
+    project: projectExample({
+      sectionKey: "title",
+      venue: "Title, authors and affiliation - paper page 1",
+      extraElements: [fig2],
       evidenceNote:
-        "Why it works: the title states system (active hand exoskeleton), sensing (flex sensor), and application (stroke rehabilitation); Fig. 1 proves the artifact exists and matches the title.",
-    },
+        "The title names the system (active five-finger hand exoskeleton), sensing (flex sensor), and application (stroke rehabilitation); Fig. 2 shows the assembled artifact on paper page 1.",
+    }),
     paper: {
       kicker: "Example 2 - Published paper (real excerpt, with evidence)",
       paperTitle: "Low-Cost 3D Printed Exoskeleton for Post-Stroke Hand Rehabilitation",
@@ -101,34 +103,13 @@ export const sections = [
     ],
     evidenceHow:
       "Make a 2-column table (abstract claim -> figure/table/section) before shipping. If a sentence has no evidence pointer, delete or soften it.",
-    project: {
-      kicker: "Example 1 - This project (paper-style render)",
-      paperTitle: "Active Flex Sensor-Based Assistive Hand Exoskeleton for Stroke Rehabilitation",
-      venue: "Abstract (verbatim) and Index Terms (IEEE form of report keywords) - Report/Group-05.pdf, Abstract page",
-      blocks: [
-        {
-          paragraphs: [
-            "Abstract—Stroke is a leading cause of long-term disability and impaired hand function limits independence in daily activities and requires prolonged, repetitive therapy. Robotic hand exoskeletons can deliver such therapy at consistent intensity, but most commercial systems are expensive and complex, which puts them out of reach for patients in low-resource and home settings. This paper presents a low-cost, active hand exoskeleton for stroke rehabilitation, built from an ESP32, a PCA9685 servo driver, five MG90S servos and a 3D-printed PLA frame, with one servo driving each finger through a linkage. A flex sensor measures finger bending and a Python graphical interface provides independent finger control, an automatic grasp-and-release cycle, and position monitoring. In a feasibility test on one healthy volunteer, the servos reached the commanded angles within the set limits and produced repeated grasp-and-release motion of all five fingers. The delay between a command and the flex-sensor response averaged about 176 ms over 12 trials on the index finger, although the usable sensor range was narrow (about 250 ADC counts) and noisy. The servos moved a relaxed hand but delivered low fingertip force. The prototype cost 4,812 taka. Tracking accuracy, fingertip force and clinical performance were not evaluated, and sensor-driven leader-follower control remains future work. The results show the feasibility of an accessible platform for repetitive hand rehabilitation.",
-            "Index Terms—Assistive device, flex sensor, hand exoskeleton, low-cost, servo actuation, stroke rehabilitation.",
-          ],
-        },
-      ],
-      evidence: {
-        type: "table",
-        tableCaption: "TABLE II. Evidence map behind the abstract claims (this project).",
-        headers: ["Abstract claim", "Evidence in the paper"],
-        rows: [
-          ["Five MG90S servos, ESP32 + PCA9685, PLA linkage", "Sec. 3.3, Table I, Fig. 1-Fig. 3"],
-          ["Reached commanded angles; repeated grasp-and-release", "Sec. 4, Fig. 9, demo videos on website/results"],
-          ["Mean ~176 ms over 12 trials, index finger", "Sec. 4.3, Fig. 15 (range 121-208 ms)"],
-          ["Narrow/noisy sensor span (~250 ADC counts)", "Sec. 4.1, Table VI, Fig. 10-Fig. 14"],
-          ["Cost 4,812 taka", "Sec. 3.7.5, Table V"],
-          ["Tracking accuracy / clinical performance not evaluated", "Sec. 5 Discussion; Sec. 6 Conclusion"],
-        ],
-      },
+    project: projectExample({
+      sectionKey: "abstract",
+      venue: "Abstract and Index Terms - paper page 1",
       evidenceNote:
-        "Notice the honest final sentences: they prevent a reviewer from accusing the authors of overclaiming.",
-    },
+        "Every number here (~176 ms, 12 trials, ~250 ADC counts, 4,812 taka) is repeated from Section V, and the final sentences state the exact limits of the evidence.",
+      companion: SECTION_COMPANIONS.abstract,
+    }),
     paper: {
       kicker: "Example 2 - Published paper (real excerpt, with evidence)",
       paperTitle: "Design Requirements of Generic Hand Exoskeletons and Survey of Hand Exoskeletons for Rehabilitation, Assistive or Haptic Use",
@@ -180,29 +161,12 @@ export const sections = [
     ],
     evidenceHow:
       "Build a 'claim -> citation' sheet while reading: for each sentence in Paragraph 1-2, record the source DOI. Insert the architecture diagram before finalizing the contribution list.",
-    project: {
-      kicker: "Example 1 - This project (paper-style render)",
-      paperTitle: "Active Flex Sensor-Based Assistive Hand Exoskeleton for Stroke Rehabilitation",
-      venue: "Section 1 - adapted from Report/Group-05.pdf (first two paragraphs + contributions)",
-      blocks: [
-        {
-          heading: "I. Introduction",
-          paragraphs: [
-            "Stroke is one of the leading causes of death and long-term disability worldwide and the number of survivors living with persistent impairments continues to grow [1]. Among these impairments, hand dysfunction is particularly disabling because the hand is central to grasping, manipulation, self-care, and work. Many survivors do not fully recover hand function without intensive rehabilitation. Evidence from motor-rehabilitation research shows that high-repetition, task-oriented training promotes motor relearning and neuroplasticity, making repetitive practice a key component of recovery [2].",
-            "Conventional hand rehabilitation relies on one-to-one sessions with trained therapists. Although this approach remains essential, it is labor-intensive and limited by therapist availability, session length, and cost. Sustaining intensive therapy after hospital discharge is especially difficult for patients who live far from rehabilitation centers or in regions with few specialists. Robot-assisted rehabilitation has therefore attracted growing attention as a way to provide repetitive, consistent assistance. However, many commercial and research-grade hand exoskeletons use specialized actuators, custom mechanical structures, and sophisticated sensing and control, which raises acquisition, maintenance, and fabrication costs [3]. As a result, there is a need for a low-cost, reproducible platform built from readily available components.",
-            "This paper presents a five-finger active hand exoskeleton built around an ESP32, a PCA9685 PWM driver, and five MG90S servos on a 3D-printed PLA linkage, with flex-sensor-based finger-bend measurement and a ROS 2/RViz kinematic model. The main contributions are: (i) a low-cost five-finger linkage design with per-finger servo limits, (ii) an ESP32 control stack with GUI, Auto Cycle, Web UI, and ROS 2 bridge interfaces, (iii) kinematic validation in RViz prior to hardware operation, and (iv) a preliminary bench characterization of flex-sensor response time and total cost on one healthy volunteer.",
-          ],
-        },
-      ],
-      evidence: {
-        type: "figure",
-        src: "/images/system-architecture.png",
-        caption:
-          "Fig. 2. Sense-process-actuate-communicate architecture: flex sensors -> ESP32 -> PCA9685 -> five MG90S servos -> linkage, with GUI/serial monitoring.",
-      },
+    project: projectExample({
+      sectionKey: "intro",
+      venue: "Section I - paper page 1",
       evidenceNote:
-        "The claims 'five-finger', 'ESP32/PCA9685', and 'ROS 2/RViz' are all visible in Fig. 2; [1]-[3] support the problem and cost gap.",
-    },
+        "Fig. 1 and Fig. 2 support the system and architecture claims, while [1]-[3], [6], [7] support the clinical problem and cost/complexity gap; the contribution list matches Section V.",
+    }),
     paper: {
       kicker: "Example 2 - Published paper (real excerpt, with evidence)",
       paperTitle: "A Soft High Force Hand Exoskeleton for Rehabilitation and Assistance of Spinal Cord Injury and Stroke Individuals",
@@ -253,33 +217,12 @@ export const sections = [
     ],
     evidenceHow:
       "Build a spreadsheet while reading: paper, category, sensing, actuation, fingers/DOF, reported metric, cost, limitation. Export the clean rows into the paper's comparison table.",
-    project: {
-      kicker: "Example 1 - This project (paper-style render)",
-      paperTitle: "Active Flex Sensor-Based Assistive Hand Exoskeleton for Stroke Rehabilitation",
-      venue: "Section 2 / discussion - adapted from Report/Group-05.pdf",
-      blocks: [
-        {
-          heading: "II. Related Work",
-          paragraphs: [
-            "Several researchers have explored flex-sensor-based rehabilitation systems. Saldajeno et al. [4] developed a hand exoskeleton in which flex sensors in a soft glove drive the exoskeleton actuators through a microcontroller, reproducing individual finger flexion and extension with a reported root-mean-square error below 9.03 degrees. A low-cost exoskeleton using an Arduino Nano and Bluetooth communication employed a flex-sensor glove on the unaffected hand to control servo motors on the affected hand, reporting a testing efficiency of 92.75% [5]. Other Arduino-based systems have applied flex-sensor-driven control to finger and wrist rehabilitation [6], [7]. Related work has combined sensorized gloves with soft exoskeletons and artificial muscles [8], and has used EMG-based intention detection together with force sensing to improve safety [9].",
-            "These studies demonstrate that flex-sensor control is feasible for assistive hand rehabilitation, but limitations remain. Existing systems often cover only a few joints or movement patterns, use simple control strategies, or report limited quantitative evaluation of tracking accuracy and response time. Cost, mechanical simplicity, ease of fabrication, and reproducibility are also rarely addressed together. In contrast, this work builds and characterizes a five-finger 3D-printed linkage prototype with an ESP32/PCA9685 control stack, finger-specific angle limits, a ROS 2 kinematic model, and a measured response-time and cost baseline, while explicitly stating that closed-loop sensor-driven control and clinical testing remain future work.",
-          ],
-        },
-      ],
-      evidence: {
-        type: "table",
-        tableCaption: "TABLE V. Positioning against selected prior work (numbers verified from cited sources; NR = not reported).",
-        headers: ["Work", "Sensing / actuation", "Reported evaluation", "Cost"],
-        rows: [
-          ["Grandi et al. [3]", "Cable-driven, 3D-printed", "SUS usability 71.88 +/- 13.78 (13 users)", "USD 528.70"],
-          ["Saldajeno et al. [4]", "Flex-sensor soft glove / micro linear actuators", "RMSE < 9.03 deg", "NR"],
-          ["Durairajah et al. [5]", "Flex-sensor glove / Arduino + servo", "Testing efficiency 92.75%", "NR"],
-          ["This work", "Flex sensor / ESP32 + PCA9685 + 5x MG90S", "Mean response ~176 ms (12 trials, index finger)", "BDT 4,812 (parts)"],
-        ],
-      },
+    project: projectExample({
+      sectionKey: "related",
+      venue: "Section II - paper page 2",
       evidenceNote:
-        "Different metrics are never compared directly as 'better': RMSE, efficiency, and response time measure different things. The table states each metric with its own condition.",
-    },
+        "TABLE I positions this work against three cited systems using only reported metrics; different metrics are explicitly not ranked against each other.",
+    }),
     paper: {
       kicker: "Example 2 - Published paper (real excerpt, with evidence)",
       paperTitle: "A survey on robotic devices for upper limb rehabilitation",
@@ -330,36 +273,12 @@ export const sections = [
     ],
     evidenceHow:
       "Reuse verified diagrams from website/public/images/; derive parameter tables directly from code (firmware + bridge) so documentation cannot drift from hardware.",
-    project: {
-      kicker: "Example 1 - This project (paper-style render)",
-      paperTitle: "Active Flex Sensor-Based Assistive Hand Exoskeleton for Stroke Rehabilitation",
-      venue: "Sections 3.1, 3.4, 3.5, 3.6 - condensed from Report/Group-05.pdf",
-      blocks: [
-        {
-          heading: "III. Methodology",
-          paragraphs: [
-            "A. System Overview. The system follows a sense-process-act-communicate architecture. An ESP32 development board communicates over I2C (GPIO21 SDA, GPIO22 SCL) with a PCA9685 16-channel 12-bit PWM driver, which drives five MG90S micro servos on channels 0-4. Each servo is coupled through a linkage to one finger of a 3D-printed PLA frame. Flex sensors read through the ESP32 12-bit ADC provide a continuous bending signal; a host PC runs a Python Tkinter GUI over USB-serial for commanding and monitoring servo positions.",
-            "B. Mechanical Design. Each finger consists of four bridges (input, proximal, middle, distal) modeled in SolidWorks 2022 and connected by revolute joints aligned with the MCP, PIP, and DIP joints. A single servo-driven linkage produces coordinated flexion and extension of the three finger joints. MG996R servos used in the early prototype were replaced by MG90S units to reduce wearable mass from about 55 g to 13.4 g per actuator, at the cost of lower stall torque (~1.8-2.2 kg-cm versus ~9.4-11 kg-cm).",
-            "C. Control and Sensing. The PCA9685 runs at 50 Hz with pulse counts of 150-600 mapped linearly to 0-180 degrees. Each flex sensor forms a voltage divider with a 9.4 kOhm fixed resistor at 3.3 V, sampled at 200 Hz and smoothed by a one-dimensional Kalman filter. Firmware constrains every servo to a finger-specific range (Table VII) and provides Manual, Auto Cycle (1.0 s motion, 0.3 s pause), and sensor-driven modes; only the first two were validated on hardware.",
-            "D. Kinematic Model. A URDF description generated from the CAD geometry represents the wrist and three revolute joints per finger with joint limits. robot_state_publisher, joint_state_publisher, and RViz were used to verify coordinated finger trajectories before physical testing; a ROS 2 bridge node maps /joint_states to HTTP servo commands for hardware operation.",
-          ],
-        },
-      ],
-      evidence: {
-        type: "table",
-        tableCaption: "TABLE VII. Servo angle limits and center positions, Report/Group-05.pdf Table IV (real).",
-        headers: ["Finger", "Min (deg)", "Max (deg)", "Center (deg)"],
-        rows: [
-          ["Thumb", "80", "180", "180"],
-          ["Index", "0", "100", "90"],
-          ["Middle", "80", "180", "180"],
-          ["Ring", "30", "130", "90"],
-          ["Little", "80", "180", "180"],
-        ],
-      },
+    project: projectExample({
+      sectionKey: "method",
+      venue: "Section III (A-D) - paper pages 3-4",
       evidenceNote:
-        "Companion figures on the project site: Fig. 1 (system-architecture.png), Fig. 3 (circuit-diagram.png), and CAD/linkage figure (cad-linkage-mechanism.png).",
-    },
+        "TABLE II (BOM), TABLE III (servo trade-off), TABLE IV (angle limits), Fig. 3 (linkage), and Fig. 4 (RViz) give the exact parameters needed to reproduce the build; RMSE/MAE are defined but honestly not reported.",
+    }),
     paper: {
       kicker: "Example 2 - Published paper (real excerpt, with evidence)",
       paperTitle: "Low-Cost 3D Printed Exoskeleton for Post-Stroke Hand Rehabilitation",
@@ -411,32 +330,12 @@ export const sections = [
     ],
     evidenceHow:
       "Photograph the real setup in good light; capture GUI/Web/RViz screenshots; export the exact mode/limit tables from the firmware and report so they stay consistent.",
-    project: {
-      kicker: "Example 1 - This project (paper-style render)",
-      paperTitle: "Active Flex Sensor-Based Assistive Hand Exoskeleton for Stroke Rehabilitation",
-      venue: "Sections 3.2, 3.5.2, 3.5.4 - Report/Group-05.pdf",
-      blocks: [
-        {
-          heading: "IV. Implementation and Operating Modes",
-          paragraphs: [
-            "After power-up, the ESP32 initializes the PCA9685 at 50 Hz, moves all servos gradually to their center positions (Table VII), and reports ready status to the GUI. A USB-serial link at 115200 baud carries per-finger angle commands to the ESP32 and returns current servo angles after each update. The five servos are powered from a separate 5 V supply connected to the PCA9685 V+ terminal with a common ground shared with the ESP32; each flex sensor is connected as a 9.4 kOhm voltage divider to an ADC1 pin.",
-            "Three safety measures limit motion: finger-specific servo angle limits (Table VII), gradual homing at startup, and linear interpolation over 1.0 s per movement in Auto Cycle mode. A speed limit for GUI and sensor-driven commands, a return-to-safe-position response on signal timeout, and an emergency stop were not implemented. The sensor-driven mode was defined in firmware but was not quantitatively evaluated in this work.",
-          ],
-        },
-      ],
-      evidence: {
-        type: "table",
-        tableCaption: "TABLE IX. Operating modes implemented in the prototype (Report/Group-05.pdf, Sec. 3.2).",
-        headers: ["Mode", "Command path", "Validation status"],
-        rows: [
-          ["Manual", "Per-finger angle from Python Tkinter GUI / Web UI", "Validated on assembled hand"],
-          ["Auto Cycle", "Repeated grasp-release; 1.0 s movement, 0.3 s pause", "Validated on all five fingers"],
-          ["Sensor-driven", "Servo target computed from calibrated flex-sensor reading", "Defined; not evaluated"],
-        ],
-      },
+    project: projectExample({
+      sectionKey: "implementation",
+      venue: "Section IV - paper page 4",
       evidenceNote:
-        "Companion figure: breadboard-setup.png (ESP32, PCA9685, MG90S servos and wiring) and website/results demo videos.",
-    },
+        "Fig. 5 and TABLE V show the wiring and the validated-versus-unvalidated operating modes; the safety paragraph states plainly which protections are still missing.",
+    }),
     paper: {
       kicker: "Example 2 - Published paper (real excerpt, with evidence)",
       paperTitle: "A Soft High Force Hand Exoskeleton for Rehabilitation and Assistance of Spinal Cord Injury and Stroke Individuals",
@@ -487,30 +386,12 @@ export const sections = [
     ],
     evidenceHow:
       "Log every trial to CSV during the experiment; compute mean/median/range in a script; plot with axis labels and units; caption each figure with N and test conditions so it stands alone.",
-    project: {
-      kicker: "Example 1 - This project (paper-style render)",
-      paperTitle: "Active Flex Sensor-Based Assistive Hand Exoskeleton for Stroke Rehabilitation",
-      venue: "Sections 4-5 - Report/Group-05.pdf (verbatim results excerpts)",
-      blocks: [
-        {
-          heading: "V. Results and Discussion",
-          paragraphs: [
-            "The five-finger PLA exoskeleton was assembled on a common base with a wrist strap, with each finger driven through a linkage by one MG90S servo and all five servos controlled independently through the PCA9685. From the GUI and serial commands, the servos reached the commanded angles within the limits in Table VII, the ESP32 returned the current angles after every command, and the Auto Cycle produced repeated grasp-and-release motion of all five fingers.",
-            "As the finger bent, the ADC value fell and the calculated resistance rose: over the 15 recorded samples, the ADC value fell from 4095 to 3898 counts and the output voltage from 3.30 V to 3.14 V. The highest recorded resistance was 475 Ohm (3898 counts), corresponding to about 80% bend; no sample reached 600 Ohm, so the 100% point is the calibration endpoint rather than a measured value. Within this 0-600 Ohm characterization range the usable span is narrow, only about 250 ADC counts against noise of about +/-50 counts, which limits bend resolution. Because both quantities derive from the same ADC reading, the linear fit checks internal consistency and is not an accuracy result.",
-            "Response time, taken as the delay between the command and the flex-sensor response, was measured on the index finger over 12 trials and ranged from about 121 to 208 ms, with a mean of about 176 ms and a median of about 182 ms (Fig. 3). In a step response to a commanded angle of 100 degrees, the ADC value began to fall about 0.15 s after the command and settled near 2500 counts after about 1 s. This exceeds the datasheet servo speed of 0.08-0.10 s per 60 degrees, as expected, since the measurement includes the linkage and the finger.",
-            "The prototype was tested on one healthy volunteer with a relaxed hand only; fingertip force was low and was not measured, tracking accuracy was not evaluated, and some screws loosened and printed parts bent under load. Therefore the results demonstrate a low-cost feasibility platform for assisted finger motion, not clinical effectiveness or spastic-hand assistance.",
-          ],
-        },
-      ],
-      evidence: {
-        type: "figure",
-        src: "/images/fig15-response-time.png",
-        caption:
-          "Fig. 3. Per-trial response time and distribution (index finger, 12 trials; range 121-208 ms, mean ~176 ms, median ~182 ms). Source: Report/Group-05.pdf Fig. 15.",
-      },
+    project: projectExample({
+      sectionKey: "results",
+      venue: "Section V (A-C) - paper pages 5-6",
       evidenceNote:
-        "Companion evidence: Table VI (15 flex-sensor samples), Fig. 10 (Bend % vs resistance), Fig. 16 (step response), Table V (cost 4,812 taka).",
-    },
+        "TABLE VI (15 calibration samples), Fig. 6, Fig. 7 (12 trials), Fig. 8 (step response), and TABLE VII (itemized cost) make every number in the paper auditable.",
+    }),
     paper: {
       kicker: "Example 2 - Published paper (real excerpt, with evidence)",
       paperTitle: "Low-Cost 3D Printed Exoskeleton for Post-Stroke Hand Rehabilitation",
@@ -563,34 +444,13 @@ export const sections = [
     ],
     evidenceHow:
       "Run a consistency check: every number in the Conclusion must appear identically in Abstract and Results; every future-work bullet must answer a limitation stated earlier.",
-    project: {
-      kicker: "Example 1 - This project (paper-style render)",
-      paperTitle: "Active Flex Sensor-Based Assistive Hand Exoskeleton for Stroke Rehabilitation",
-      venue: "Sections 6-7 - Report/Group-05.pdf (verbatim conclusion, abridged future works)",
-      blocks: [
-        {
-          heading: "VI. Conclusion and Future Work",
-          paragraphs: [
-            "This project developed a low-cost, flex-sensor-based assistive hand exoskeleton for stroke rehabilitation. Five MG90S servos, driven by an ESP32 through a PCA9685, move a 3D-printed PLA exoskeleton through linkages, and a flex sensor signal, filtered by a one-dimensional Kalman filter and calibrated for open and closed hand, is mapped to servo angles. The servos reached the commanded angles and produced repeated grasp-and-release motion, with a mean response time of about 176 ms on the index finger. The prototype cost 4,812 taka, excluding the power supply and wiring. Sensor-driven control was not evaluated, so the leader-follower concept is not yet validated.",
-            "The prototype has clear limitations. Tracking accuracy and fingertip force were not measured, response time was measured on one finger only, and the sensor input did not provide individual finger control. The flex signal was noisy, with a usable span of only about 250 ADC counts over 0-600 Ohm. Loose screws and bending printed parts reduced mechanical stability, and the prototype was tested only on one healthy volunteer, not on stroke patients. Future work should include one flex sensor per finger and leader-follower control, improved signal conditioning (a smaller fixed resistor, a 100 nF capacitor, and soldered connections), quantitative evaluation of tracking accuracy and fingertip force, stronger fastening and stiffer printed parts, safety features such as a speed limit, signal timeout, and emergency stop, and supervised clinical evaluation.",
-          ],
-        },
-      ],
-      evidence: {
-        type: "table",
-        tableCaption: "TABLE XII. Conclusion claim-to-evidence check (this project).",
-        headers: ["Conclusion statement", "Backed by"],
-        rows: [
-          ["Grasp-and-release on all five fingers", "Sec. 4; demo videos (website/results)"],
-          ["Mean response ~176 ms on index finger", "Sec. 4.3; Fig. 15 (12 trials, 121-208 ms)"],
-          ["Cost 4,812 taka (parts)", "Sec. 3.7.5; Table V"],
-          ["Noise / narrow usable span", "Sec. 4.1; Table VI; Figs. 10-14"],
-          ["Limitations: 1 healthy volunteer, no force/accuracy", "Sec. 3.7.1, Sec. 5 Discussion"],
-        ],
-      },
+    project: projectExample({
+      sectionKey: "conclusion",
+      venue: "Section VI - paper page 6",
       evidenceNote:
-        "Every future-work item answers a specific limitation named in the preceding paragraph - no vague 'more optimization is needed'.",
-    },
+        "No new results appear here: every number mirrors Section V, and every future-work item answers a limitation stated in Section V-C.",
+      companion: SECTION_COMPANIONS.conclusion,
+    }),
     paper: {
       kicker: "Example 2 - Published paper (real excerpt, with evidence)",
       paperTitle: "Design Requirements of Generic Hand Exoskeletons and Survey of Hand Exoskeletons for Rehabilitation, Assistive or Haptic Use",
@@ -640,37 +500,13 @@ export const sections = [
     ],
     evidenceHow:
       "While drafting, insert citation keys immediately; before submission, search all '[n]' in the text and cross-check against the numbered list.",
-    project: {
-      kicker: "Example 1 - This project (paper-style render)",
-      paperTitle: "Active Flex Sensor-Based Assistive Hand Exoskeleton for Stroke Rehabilitation",
-      venue: "Section 8 References - Report/Group-05.pdf (verbatim IEEE-style entries [1]-[5])",
-      blocks: [
-        {
-          heading: "References",
-          paragraphs: [
-            "[1] World Health Organization, \"Stroke,\" WHO Fact Sheet, 19 December 2025. [Online]. Available: https://www.who.int/news-room/fact-sheets/detail/stroke",
-            "[2] J. A. Kleim and T. A. Jones, \"Principles of experience-dependent neural plasticity: implications for rehabilitation after brain damage,\" Journal of Speech, Language, and Hearing Research, vol. 51, no. 1, pp. S225-S239, 2008.",
-            "[3] A. Grandi, A. P. Karthikeyan, E. V. Vaz Junior, and M. Covarrubias Rodriguez, \"Low-cost 3D printed exoskeleton for post-stroke hand rehabilitation,\" Computer-Aided Design & Applications, vol. 19, no. 6, pp. 1207-1215, 2022, doi: 10.14733/cadaps.2022.1207-1215.",
-            "[4] E. J. Saldajeno, P. Portillo, M. Sharifi, Q. Zhang, and S. Hamedi-Hagh, \"Mechatronics and control system design of a hand exoskeleton with a sensorized soft glove,\" in Proc. IEEE/ASME Int. Conf. Adv. Intell. Mechatronics (AIM), 2024, pp. 447-452, doi: 10.1109/AIM55361.2024.10637154.",
-            "[5] V. Durairajah, S. Gobee, W. Rauf, K. S. Ngie, and J. H. A. Lim, \"Design and development of low cost hand exoskeleton for rehabilitation,\" in 2nd Int. Conf. Innov. Biomed. Eng. Life Sci. (ICIBEL 2017), IFMBE Proc., vol. 67, Singapore: Springer, 2018, pp. 107-110, doi: 10.1007/978-981-10-7554-4_18.",
-          ],
-        },
-      ],
-      evidence: {
-        type: "table",
-        tableCaption: "TABLE XIV. In-text citation map used to verify the reference list.",
-        headers: ["Reference", "Where cited / what it supports"],
-        rows: [
-          ["[1] WHO", "Introduction paragraph 1 - stroke burden"],
-          ["[2] Kleim & Jones", "Introduction paragraph 1 - high-repetition neuroplasticity"],
-          ["[3] Grandi et al.", "Introduction gap + Discussion cost + Related Work table"],
-          ["[4] Saldajeno et al.", "Related Work - RMSE below 9.03 deg"],
-          ["[5] Durairajah et al.", "Related Work - 92.75% testing efficiency"],
-        ],
-      },
+    project: projectExample({
+      sectionKey: "references",
+      venue: "References - paper page 6",
       evidenceNote:
-        "The project report contains 10 verified references total; this excerpt shows the IEEE format used throughout.",
-    },
+        "Ten IEEE-formatted entries, all cited in the text; [1]-[5] have verified DOIs/official URLs.",
+      companion: SECTION_COMPANIONS.references,
+    }),
     paper: {
       kicker: "Example 2 - Published paper (real reference list)",
       paperTitle: "Design Requirements of Generic Hand Exoskeletons and Survey of Hand Exoskeletons for Rehabilitation, Assistive or Haptic Use",
@@ -707,33 +543,43 @@ export const sections = [
 
 export const evidencePack = [
   {
-    label: "Architecture & CAD",
+    label: "Fig. 1",
     src: "/images/system-architecture.png",
-    caption: "Fig. A1. Sense-process-actuate-communicate architecture (Intro / Methodology).",
+    caption: "Fig. 1. Sense-process-actuate-communicate architecture (Section III-A).",
   },
   {
-    label: "Linkage mechanism",
+    label: "Fig. 2",
+    src: "/images/hand-skeleton.jpg",
+    caption: "Fig. 2. Assembled 3D-printed PLA five-finger hand exoskeleton (Section I).",
+  },
+  {
+    label: "Fig. 3",
     src: "/images/cad-linkage-mechanism.png",
-    caption: "Fig. A2. Single-servo four-bridge linkage aligned with MCP/PIP/DIP joints.",
+    caption: "Fig. 3. Single-servo four-bridge linkage aligned with MCP/PIP/DIP (Section III-B).",
   },
   {
-    label: "Wiring",
-    src: "/images/circuit-diagram.png",
-    caption: "Fig. A3. ESP32 I2C to PCA9685, 5 V servo rail, common ground.",
-  },
-  {
-    label: "Calibration",
-    src: "/images/fig10-bend-vs-resistance.png",
-    caption: "Fig. A4. Bend percentage versus flex resistance (15 samples, consistency fit).",
-  },
-  {
-    label: "Response time",
-    src: "/images/fig15-response-time.png",
-    caption: "Fig. A5. Index-finger response time (12 trials; mean ~176 ms, 121-208 ms).",
-  },
-  {
-    label: "RViz model",
+    label: "Fig. 4",
     src: "/images/rviz-simulation.png",
-    caption: "Fig. A6. ROS 2 / RViz URDF kinematic validation before hardware testing.",
+    caption: "Fig. 4. ROS 2 / RViz URDF kinematic validation (Section III-D).",
+  },
+  {
+    label: "Fig. 5",
+    src: "/images/circuit-diagram.png",
+    caption: "Fig. 5. ESP32 I2C to PCA9685, 5 V servo rail, common ground (Section IV).",
+  },
+  {
+    label: "Fig. 6",
+    src: "/images/fig10-bend-vs-resistance.png",
+    caption: "Fig. 6. Bend percentage versus flex resistance, 15 samples (Section V-A).",
+  },
+  {
+    label: "Fig. 7",
+    src: "/images/fig15-response-time.png",
+    caption: "Fig. 7. Index-finger response time, 12 trials; mean ~176 ms (Section V-B).",
+  },
+  {
+    label: "Fig. 8",
+    src: "/images/fig16-step-response.png",
+    caption: "Fig. 8. Step response to a 100-degree command (Section V-B).",
   },
 ];

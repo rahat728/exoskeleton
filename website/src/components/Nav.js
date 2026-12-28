@@ -8,6 +8,7 @@ const links = [
   { href: "/electronics", label: "Electronics" },
   { href: "/simulation", label: "ROS 2 & RViz" },
   { href: "/results", label: "Results" },
+  { href: "/paper", label: "Paper Draft" },
   { href: "/paper-guide", label: "Paper Guide" },
   { href: "/team", label: "Team" },
 ];

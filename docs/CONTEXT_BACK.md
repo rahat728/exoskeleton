@@ -76,10 +76,21 @@ Detailed reference for agents. Read only the section you need. Front index: `../
   - `/electronics` — components/wiring/control/cost
   - `/simulation` — ROS2/URDF/RViz/bridge
   - `/results` — demo videos, calibration, response/feasibility
-  - `/paper-guide` — IEEE-style paper writing guide
+  - `/paper` — complete 6-page IEEE-style conference paper draft (PDF-like render, unified Fig./TABLE/[n])
+  - `/paper-guide` — section-by-section IEEE-style paper writing guide (Example 1 = exact paper excerpts; Example 2 = verbatim published excerpts + IEEE citations)
   - `/team` — course/supervisors/members/downloads
 - Shared: `components/Nav.js`, `components/Footer.js`, `lib/basePath.js`, assets under `website/public/`.
 - Use website as human-facing reference; for agent context prefer this file's distilled facts over raw JSX.
+
+## Conference paper — single source of truth
+- Canonical file: `website/src/lib/conferencePaper.js` exports `PAPER_META`, `FIGURES`, `TABLES`, `PAPER_CONTENT`, `SECTION_COMPANIONS`. Do not put paper prose/numbers in JSX.
+- Consumers: `website/src/app/paper/page.js` chunks `PAPER_CONTENT` at `pageBreakBefore` into 6 PDF-like IEEE sheets; `website/src/lib/paperGuideData.js` slices `PAPER_CONTENT` by `section` for `/paper-guide` Example 1. Shared renderer: `website/src/components/PaperRenderer.js`.
+- Unified numbering: `Fig. 1-8` (1 `system-architecture.png`, 2 `hand-skeleton.jpg`, 3 `cad-linkage-mechanism.png`, 4 `rviz-simulation.png`, 5 `circuit-diagram.png`, 6 `fig10-bend-vs-resistance.png`, 7 `fig15-response-time.png`, 8 `fig16-step-response.png`); `TABLE I-VII` (I prior-work comparison, II BOM, III MG996R/MG90S, IV servo limits, V modes, VI 15 calibration samples, VII itemized cost); `[1]-[10]` IEEE references.
+- Exact verified numbers (from `Report/Group-05.pdf`): 12 trials index finger response `121-208 ms`, mean `~176 ms`, median `~182 ms`; calibration 15 samples `ADC 4095 -> 3898`, `3.30 -> 3.14 V`, `0 -> 475 Ohm`, `0 -> 80.1%`; fit `Bend (%) = 0.169 * R + 0.41`; usable span `~250 ADC counts` vs `+/-50` noise; step to `100 deg` starts `~0.15 s`, settles `~2500` counts after `~1 s`; parts cost `BDT 4,812` (includes ESP32 480 + PCA9685 452; excludes power supply and wiring).
+- Honest scope: one healthy volunteer, relaxed left hand; no patient/clinical validation, no RMSE/MAE values (metrics defined in III-C but not measured), fingertip force not measured, sensor-driven mode defined but not evaluated, no GUI speed limit / signal-timeout / emergency stop. Cannot claim cheaper than Grandi et al. (USD 528.70) because costing scopes differ.
+- Resolved report inconsistencies: final BOM has **1 flex sensor** (report Table V item 5: 1,150 BDT), not 5; conclusion's "sensor input did not provide individual finger control" and "one flex sensor per finger" future work are consistent with BOM, while report Table I's "Flex sensors (x5)" and abstract's leader-follower framing are revised as future work. Report discussion's "excludes ESP32 and PCA9685" contradicts its own cost table; use "excludes power supply and wiring". Report typo "timestamps at 115200Hz" corrected to "115200 baud".
+- Published examples in `paperGuideData.js` are verbatim excerpts with IEEE-formatted citations + DOI/URL: Grandi et al. 2022 (`10.14733/cadaps.2022.1207-1215`), Sarac et al. 2019 (`10.1109/TOH.2019.2924881`), Yu et al. DMD2019 (arXiv:1902.07112), Maciejasz et al. 2014 (`10.1186/1743-0003-11-3`).
+- Live site: `https://rahat728.github.io/exoskeleton/paper/` and `/paper-guide/`; deploy via `.github/workflows/deploy.yml` on push to `main`.
 
 ## Known issues / TODO
 - Launch files use hardcoded absolute paths (`/home/rahat/exoskeleton/...`); makes portability/workspace install brittle (consider `get_package_share_directory` / relative resolution).
