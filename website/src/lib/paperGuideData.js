@@ -275,7 +275,7 @@ export const sections = [
       "Reuse verified diagrams from website/public/images/; derive parameter tables directly from code (firmware + bridge) so documentation cannot drift from hardware.",
     project: projectExample({
       sectionKey: "method",
-      venue: "Section III (A-D) - paper pages 3-4",
+      venue: "Section III (A-D) - paper pages 2-3",
       evidenceNote:
         "TABLE II (BOM), TABLE III (servo trade-off), TABLE IV (angle limits), Fig. 3 (linkage), and Fig. 4 (RViz) give the exact parameters needed to reproduce the build; RMSE/MAE are defined but honestly not reported.",
     }),
@@ -332,7 +332,7 @@ export const sections = [
       "Photograph the real setup in good light; capture GUI/Web/RViz screenshots; export the exact mode/limit tables from the firmware and report so they stay consistent.",
     project: projectExample({
       sectionKey: "implementation",
-      venue: "Section IV - paper page 4",
+      venue: "Section IV - paper page 3",
       evidenceNote:
         "Fig. 5 and TABLE V show the wiring and the validated-versus-unvalidated operating modes; the safety paragraph states plainly which protections are still missing.",
     }),
@@ -388,7 +388,7 @@ export const sections = [
       "Log every trial to CSV during the experiment; compute mean/median/range in a script; plot with axis labels and units; caption each figure with N and test conditions so it stands alone.",
     project: projectExample({
       sectionKey: "results",
-      venue: "Section V (A-C) - paper pages 5-6",
+      venue: "Section V (A-C) - paper pages 4-5",
       evidenceNote:
         "TABLE VI (15 calibration samples), Fig. 6, Fig. 7 (12 trials), Fig. 8 (step response), and TABLE VII (itemized cost) make every number in the paper auditable.",
     }),
@@ -446,7 +446,7 @@ export const sections = [
       "Run a consistency check: every number in the Conclusion must appear identically in Abstract and Results; every future-work bullet must answer a limitation stated earlier.",
     project: projectExample({
       sectionKey: "conclusion",
-      venue: "Section VI - paper page 6",
+      venue: "Section VI - paper page 5",
       evidenceNote:
         "No new results appear here: every number mirrors Section V, and every future-work item answers a limitation stated in Section V-C.",
       companion: SECTION_COMPANIONS.conclusion,
@@ -502,7 +502,7 @@ export const sections = [
       "While drafting, insert citation keys immediately; before submission, search all '[n]' in the text and cross-check against the numbered list.",
     project: projectExample({
       sectionKey: "references",
-      venue: "References - paper page 6",
+      venue: "References - paper page 5",
       evidenceNote:
         "Ten IEEE-formatted entries, all cited in the text; [1]-[5] have verified DOIs/official URLs.",
       companion: SECTION_COMPANIONS.references,

@@ -170,7 +170,6 @@ tr:last-child td { border-bottom: 0; }
 .paper-abstract { margin-bottom: 12px; font-size: 12.5px; line-height: 1.4; }
 .paper-p { margin: 0 0 9px; }
 .paper-ref { margin: 0 0 5px; font-size: 10.5px; line-height: 1.35; text-indent: -1.4em; padding-left: 1.4em; text-align: left; }
-.pg-paper-stack { display: grid; gap: 36px; }
 .pg-companion { max-width: 900px; margin: 12px auto 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
 .pg-companion h4 { font-size: 0.8rem; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
 .pg-companion-grid { display: grid; gap: 14px; align-items: start; }
@@ -211,3 +210,19 @@ tr:last-child td { border-bottom: 0; }
 .pg-evidence-card img { width: 100%; background: #fff; }
 .pg-evidence-card figcaption { padding: 12px 14px; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--line); line-height: 1.5; }
 .pg-evidence-card strong { color: var(--ink); }
+
+/* /paper: pure PDF viewer, no site chrome (CSS hides SSR nav/footer before hydration) */
+body:has(.pdf-viewer-wrap) .nav,
+body:has(.pdf-viewer-wrap) .footer { display: none; }
+.pdf-viewer-wrap { position: fixed; inset: 0; background: #525659; }
+.pdf-viewer { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.pdf-download {
+  position: fixed; right: 18px; bottom: 18px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 15px; border-radius: 999px;
+  background: rgba(255,255,255,.95); color: #16202a;
+  border: 1px solid rgba(15,23,42,.15); box-shadow: 0 4px 16px rgba(0,0,0,.22);
+  font-size: 0.82rem; font-weight: 700; letter-spacing: .01em;
+}
+.pdf-download::before { content: "↓"; font-size: 1rem; line-height: 1; color: #0f766e; }
+.pdf-download:hover { background: #fff; color: #0f766e; text-decoration: none; }

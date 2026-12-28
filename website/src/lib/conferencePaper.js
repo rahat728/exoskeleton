@@ -255,7 +255,6 @@ export const PAPER_CONTENT = [
     type: "heading",
     roman: "III",
     text: "METHODOLOGY",
-    pageBreakBefore: true,
   },
   {
     section: "method",
@@ -296,6 +295,7 @@ export const PAPER_CONTENT = [
     section: "method",
     type: "subheading",
     text: "C. Control and Sensing",
+    pageBreakBefore: true,
   },
   {
     section: "method",
@@ -332,7 +332,6 @@ export const PAPER_CONTENT = [
     type: "heading",
     roman: "IV",
     text: "IMPLEMENTATION AND OPERATING MODES",
-    pageBreakBefore: true,
   },
   {
     section: "implementation",
