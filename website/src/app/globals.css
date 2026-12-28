@@ -211,10 +211,8 @@ tr:last-child td { border-bottom: 0; }
 .pg-evidence-card figcaption { padding: 12px 14px; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--line); line-height: 1.5; }
 .pg-evidence-card strong { color: var(--ink); }
 
-/* /paper: pure PDF viewer, no site chrome (CSS hides SSR nav/footer before hydration) */
-body:has(.pdf-viewer-wrap) .nav,
-body:has(.pdf-viewer-wrap) .footer { display: none; }
-.pdf-viewer-wrap { position: fixed; inset: 0; background: #525659; }
+/* /paper: PDF viewer below the site nav, with a floating download button */
+.pdf-viewer-wrap { position: relative; height: calc(100vh - 64px); min-height: 480px; background: #525659; }
 .pdf-viewer { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .pdf-download {
   position: fixed; right: 18px; bottom: 18px; z-index: 60;

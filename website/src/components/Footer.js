@@ -1,10 +1,6 @@
-"use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 export default function Footer() {
-  const pathname = usePathname();
-  if (pathname === "/paper") return null;
   return (
     <footer className="footer">
       <div className="container footer-inner">

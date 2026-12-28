@@ -15,7 +15,6 @@ const links = [
 
 export default function Nav() {
   const pathname = usePathname();
-  if (pathname === "/paper") return null;
   return (
     <header className="nav">
       <div className="nav-inner">
