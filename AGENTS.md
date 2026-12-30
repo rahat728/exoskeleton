@@ -18,6 +18,8 @@ Active flex-sensor-based assistive hand exoskeleton for post-stroke rehabilitati
   - `website/src/components/PaperRenderer.js` — shared PDF-like IEEE renderer (`PaperFlow`, `PaperSheet`, `PaperFigure`, `PaperTable`).
   - `website/src/app/paper/page.js` + `website/src/components/PdfViewer.js` — pdf.js PDF viewer below the site Nav for `website/public/docs/conference-paper.pdf` (5-page IEEE PDF + floating Download PDF button); `website/src/app/paper-guide/page.js` — section-by-section guide.
   - `website/scripts/build-paper-pdf.mjs` — regenerates `public/docs/conference-paper.pdf` from `conferencePaper.js` via headless Chrome (`cd website && bun scripts/build-paper-pdf.mjs`). Run after any paper data edit.
+  - `website/src/app/stl/page.js` + `website/src/components/StlBrowser.js` + `website/src/lib/stlCatalog.js` — searchable STL download catalog (`/stl`).
+  - `website/scripts/build-stl-downloads.mjs` — zips `meshes/` into `public/downloads/*.zip` and regenerates `stlCatalog.js` (`cd website && bun scripts/build-stl-downloads.mjs`). Run after any STL/URDF mesh change.
 - `Report/` (`Group-05.pdf`, `IEEE_Report_Hand_Exoskeleton_Group5.pdf`), `Presentation/` — report/presentation source artifacts.
 - `docs/CONTEXT_BACK.md` — detailed reference context (read on demand).
 
@@ -51,6 +53,7 @@ NEXT_PUBLIC_BASE_PATH=/exoskeleton bun run build   # GitHub Pages static export
 
 ## Conventions / guardrails
 - Any paper text/number/figure/caption/reference change goes into `website/src/lib/conferencePaper.js` ONLY; `/paper` PDF and `/paper-guide` Example 1 both render from it (never duplicate prose in JSX). After editing, run `cd website && bun scripts/build-paper-pdf.mjs` to rebuild `public/docs/conference-paper.pdf`.
+- STL download pipeline: `meshes/` has 107 STLs (~16.25 MB; 82 URDF-referenced). `bun scripts/build-stl-downloads.mjs` creates 5 ZIPs in `website/public/downloads/` (`exoskeleton-stl-all.zip`, `stl-urdf-ready.zip`, `stl-assembly.zip`, `stl-finger-cad.zip`, `stl-urdf-sliced.zip`) plus `src/lib/stlCatalog.js`; ZIPs preserve the `meshes/` layout and include `README.txt` + `urdf/exoskeleton-portable.urdf` (relative `../meshes/...`, repo URDF untouched). `/stl`, `/design`, `/team` link to these assets; use `withBasePath()` for plain `<a>` links.
 - `/paper` renders the PDF via pdf.js canvases (`components/PdfViewer.js`, worker at `public/docs/pdf.worker.min.mjs` copied from `node_modules/pdfjs-dist/build/`); do not replace with a native `<iframe>` PDF embed — it renders blank in some browsers/static export. Nav/Footer and the floating "Download PDF" button stay visible.
 - If you change URDF joint names/ranges or mesh paths: update `scripts/esp32_hand_bridge.py`, launch assumptions, and docs/website content that references them.
 - If you change servo mapping/limits/pins/API: update firmware `.ino`, `scripts/esp32_hand_bridge.py`, README, and `docs/CONTEXT_BACK.md` together.

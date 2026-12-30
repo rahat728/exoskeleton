@@ -86,6 +86,11 @@ export default function Team() {
               <h3>IEEE-format Paper</h3>
               <p>6-page IEEE-style paper focused on design, actuator tradeoff, and RViz simulation.</p>
             </a>
+            <a className="card card-link" href={withBasePath("/stl")}>
+              <div className="tag">STL · ZIP</div>
+              <h3>3D-Printable STL Files</h3>
+              <p>107 STL parts in ZIP archives with a searchable file index and a portable URDF.</p>
+            </a>
             <a className="card card-link" href="https://github.com/rahat728/exoskeleton" target="_blank" rel="noreferrer">
               <div className="tag">GitHub</div>
               <h3>Source Repository</h3>

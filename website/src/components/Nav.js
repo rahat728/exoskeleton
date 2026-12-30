@@ -10,6 +10,7 @@ const links = [
   { href: "/results", label: "Results" },
   { href: "/paper", label: "Paper Draft" },
   { href: "/paper-guide", label: "Paper Guide" },
+  { href: "/stl", label: "STL Files" },
   { href: "/team", label: "Team" },
 ];
 

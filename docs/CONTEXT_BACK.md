@@ -78,6 +78,7 @@ Detailed reference for agents. Read only the section you need. Front index: `../
   - `/results` — demo videos, calibration, response/feasibility
   - `/paper` — PDF viewer below the site Nav for `public/docs/conference-paper.pdf` (5-page IEEE paper with unified Fig. 1-8, TABLE I-VII, [1]-[10]; floating "Download PDF" button)
   - `/paper-guide` — section-by-section IEEE-style paper writing guide (Example 1 = exact paper excerpts; Example 2 = verbatim published excerpts + IEEE citations)
+  - `/stl` — searchable catalog of all 107 STL parts with 5 ZIP downloads + portable URDF
   - `/team` — course/supervisors/members/downloads
 - Shared: `components/Nav.js`, `components/Footer.js`, `lib/basePath.js`, assets under `website/public/`.
 - Use website as human-facing reference; for agent context prefer this file's distilled facts over raw JSX.
@@ -91,6 +92,11 @@ Detailed reference for agents. Read only the section you need. Front index: `../
 - Resolved report inconsistencies: final BOM has **1 flex sensor** (report Table V item 5: 1,150 BDT), not 5; conclusion's "sensor input did not provide individual finger control" and "one flex sensor per finger" future work are consistent with BOM, while report Table I's "Flex sensors (x5)" and abstract's leader-follower framing are revised as future work. Report discussion's "excludes ESP32 and PCA9685" contradicts its own cost table; use "excludes power supply and wiring". Report typo "timestamps at 115200Hz" corrected to "115200 baud".
 - Published examples in `paperGuideData.js` are verbatim excerpts with IEEE-formatted citations + DOI/URL: Grandi et al. 2022 (`10.14733/cadaps.2022.1207-1215`), Sarac et al. 2019 (`10.1109/TOH.2019.2924881`), Yu et al. DMD2019 (arXiv:1902.07112), Maciejasz et al. 2014 (`10.1186/1743-0003-11-3`).
 - Live site: `https://rahat728.github.io/exoskeleton/paper/` and `/paper-guide/`; deploy via `.github/workflows/deploy.yml` on push to `main`.
+
+## STL downloads
+- `meshes/` has 107 STL files (~16.25 MB): 7 root assembly STLs, 80 `meshes/fingers/**`, 20 `meshes/urdf_sliced/**`; 82 are referenced by `urdf/exoskeleton.urdf` (absolute `file:///home/rahat/exoskeleton/meshes/...` paths).
+- Regenerate with `cd website && bun scripts/build-stl-downloads.mjs`: creates 5 ZIPs in `public/downloads/` (`exoskeleton-stl-all.zip` 107, `stl-urdf-ready.zip` 82, `stl-assembly.zip` 7, `stl-finger-cad.zip` 80, `stl-urdf-sliced.zip` 20) + `src/lib/stlCatalog.js`. Every ZIP keeps the `meshes/` layout and includes `README.txt`; all/urdf-ready also include `urdf/exoskeleton-portable.urdf` (URDF copy with relative `../meshes/...` paths; repo URDF unchanged).
+- `/stl` renders the group cards and a client-side searchable/filterable file index (`components/StlBrowser.js`); `/design` and `/team` link to the ZIP and catalog. Plain `<a>` hrefs use `withBasePath()` for `/exoskeleton` GitHub Pages.
 
 ## Known issues / TODO
 - Launch files use hardcoded absolute paths (`/home/rahat/exoskeleton/...`); makes portability/workspace install brittle (consider `get_package_share_directory` / relative resolution).

@@ -227,3 +227,17 @@ tr:last-child td { border-bottom: 0; }
 }
 .pdf-download::before { content: "↓"; font-size: 1rem; line-height: 1; color: #0f766e; }
 .pdf-download:hover { background: #fff; color: #0f766e; text-decoration: none; }
+
+/* /stl: searchable STL catalog */
+.stl-browser { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.stl-controls { display: flex; flex-direction: column; gap: 12px; }
+.stl-search { width: 100%; max-width: 420px; padding: 10px 14px; border: 1px solid #c9d6e2; border-radius: 8px; font: inherit; font-size: 0.9rem; }
+.stl-chip { cursor: pointer; font: inherit; font-size: 0.8rem; font-weight: 600; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: #f8fafc; color: var(--muted); }
+.stl-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.stl-count { font-size: 0.85rem; margin: 12px 0; }
+.stl-table-wrap { overflow: auto; max-height: 460px; border: 1px solid var(--line); border-radius: 8px; }
+.stl-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.stl-table th, .stl-table td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.stl-table th { position: sticky; top: 0; background: #f1f6f9; font-size: 0.78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.stl-table code { font-size: 0.82rem; }
+.stl-empty { padding: 16px; font-size: 0.88rem; }

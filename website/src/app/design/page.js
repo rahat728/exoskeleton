@@ -95,6 +95,14 @@ export default function Design() {
             </figure>
           </div>
           <div className="note"><strong>Fabrication note:</strong> Some printed PLA parts bent and some screws loosened under servo vibration during testing. Planned fixes include thicker/ribbed sections, PETG, higher infill in loaded regions, and lock nuts or thread-locking compound.</div>
+          <div className="hero-actions mt-24">
+            <a className="btn btn-primary" href={withBasePath("/downloads/exoskeleton-stl-all.zip")} download>
+              Download all STL files (.zip)
+            </a>
+            <a className="btn btn-outline" href={withBasePath("/stl")}>
+              Browse the STL catalog
+            </a>
+          </div>
         </div>
       </section>
     </>
