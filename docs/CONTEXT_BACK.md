@@ -69,7 +69,7 @@ Detailed reference for agents. Read only the section you need. Front index: `../
 - Dev/build:
   - `cd website && bun install && bun run dev`
   - `NEXT_PUBLIC_BASE_PATH=/exoskeleton bun run build` (output `website/out`)
-  - GH Actions: `.github/workflows/deploy.yml` deploys on push to `main`.
+  - GH Actions: `.github/workflows/deploy-pages.yml` deploys on push to `main` (paths: `website/**`, workflow file); `concurrency: pages` so rapid pushes queue serially and may wait 10-45 min for a runner.
 - Page map (source in `website/src/app/`):
   - `/` (`page.js`) — overview/hero/architecture/status
   - `/design` — CAD + 3D print gallery
@@ -91,10 +91,10 @@ Detailed reference for agents. Read only the section you need. Front index: `../
 - Honest scope: one healthy volunteer, relaxed left hand; no patient/clinical validation, no RMSE/MAE values (metrics defined in III-C but not measured), fingertip force not measured, sensor-driven mode defined but not evaluated, no GUI speed limit / signal-timeout / emergency stop. Cannot claim cheaper than Grandi et al. (USD 528.70) because costing scopes differ.
 - Resolved report inconsistencies: final BOM has **1 flex sensor** (report Table V item 5: 1,150 BDT), not 5; conclusion's "sensor input did not provide individual finger control" and "one flex sensor per finger" future work are consistent with BOM, while report Table I's "Flex sensors (x5)" and abstract's leader-follower framing are revised as future work. Report discussion's "excludes ESP32 and PCA9685" contradicts its own cost table; use "excludes power supply and wiring". Report typo "timestamps at 115200Hz" corrected to "115200 baud".
 - Published examples in `paperGuideData.js` are verbatim excerpts with IEEE-formatted citations + DOI/URL: Grandi et al. 2022 (`10.14733/cadaps.2022.1207-1215`), Sarac et al. 2019 (`10.1109/TOH.2019.2924881`), Yu et al. DMD2019 (arXiv:1902.07112), Maciejasz et al. 2014 (`10.1186/1743-0003-11-3`).
-- Live site: `https://rahat728.github.io/exoskeleton/paper/` and `/paper-guide/`; deploy via `.github/workflows/deploy.yml` on push to `main`.
+- Live site: `https://rahat728.github.io/exoskeleton/`, `/paper/` (pdf.js canvas PDF viewer + Download PDF), `/paper-guide/`, `/stl/` (STL ZIP catalog); deploy via `.github/workflows/deploy-pages.yml` on push to `main`.
 
 ## STL downloads
-- `meshes/` has 107 STL files (~16.25 MB): 7 root assembly STLs, 80 `meshes/fingers/**`, 20 `meshes/urdf_sliced/**`; 82 are referenced by `urdf/exoskeleton.urdf` (absolute `file:///home/rahat/exoskeleton/meshes/...` paths).
+- `meshes/` has 107 STL files (~16.25 MB): 7 root assembly STLs, 80 `meshes/fingers/**`, 20 `meshes/urdf_sliced/**`; 82 are referenced by `urdf/exoskeleton.urdf` (absolute `file:///home/rahat/exoskeleton/meshes/...` paths). All 107 are **binary STL** (Three.js `STLLoader`-compatible); largest is `BASE.STL` 3.2 MB / 65,594 triangles, `WRIST STARP.STL` 1.5 MB / 29,748 triangles, `urdf_sliced` ~2,800-7,000 triangles each. File bytes total ~16.25 MB uncompressed / ~6.1 MB in `exoskeleton-stl-all.zip`.
 - Regenerate with `cd website && bun scripts/build-stl-downloads.mjs`: creates 5 ZIPs in `public/downloads/` (`exoskeleton-stl-all.zip` 107, `stl-urdf-ready.zip` 82, `stl-assembly.zip` 7, `stl-finger-cad.zip` 80, `stl-urdf-sliced.zip` 20) + `src/lib/stlCatalog.js`. Every ZIP keeps the `meshes/` layout and includes `README.txt`; all/urdf-ready also include `urdf/exoskeleton-portable.urdf` (URDF copy with relative `../meshes/...` paths; repo URDF unchanged).
 - `/stl` renders the group cards and a client-side searchable/filterable file index (`components/StlBrowser.js`); `/design` and `/team` link to the ZIP and catalog. Plain `<a>` hrefs use `withBasePath()` for `/exoskeleton` GitHub Pages.
 

@@ -24,6 +24,8 @@ Active flex-sensor-based assistive hand exoskeleton for post-stroke rehabilitati
 - `docs/CONTEXT_BACK.md` — detailed reference context (read on demand).
 
 ## Run / build
+- Deploy: `.github/workflows/deploy-pages.yml` (GitHub Pages `build_type: workflow`, basePath `/exoskeleton`, `concurrency: pages`); runner queue can take 10-45 min before a push goes live. Live: `https://rahat728.github.io/exoskeleton/` (`/paper/`, `/paper-guide/`, `/stl/`).
+
 ```bash
 # ROS 2 (Humble) visualization (no hardware)
 ros2 launch exoskeleton exoskeleton.launch.py gui:=true
