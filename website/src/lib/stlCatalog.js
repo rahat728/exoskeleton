@@ -6,7 +6,17 @@ export const STL_GROUPS = [
     "description": "Every 3D-printable part in meshes/, keeping the original folder layout, plus README and the portable URDF.",
     "zip": "/downloads/exoskeleton-stl-all.zip",
     "fileCount": 107,
-    "sizeBytes": 6397624
+    "sizeBytes": 6397624,
+    "previewPaths": [
+      "BASE.STL",
+      "FINGER 2.STL",
+      "FINGER 3.STL",
+      "FINGER 4.STL",
+      "INDEX.STL",
+      "THUMB.STL",
+      "WRIST STARP.STL"
+    ],
+    "previewNote": "Previewing 7 of 107 STL parts; download the ZIP for all."
   },
   {
     "id": "urdf-ready",
@@ -14,7 +24,34 @@ export const STL_GROUPS = [
     "description": "Only the 82 STL parts referenced by the ROS 2 URDF, plus a URDF copy with relative mesh paths.",
     "zip": "/downloads/stl-urdf-ready.zip",
     "fileCount": 82,
-    "sizeBytes": 3813809
+    "sizeBytes": 3813809,
+    "previewPaths": [
+      "BASE.STL",
+      "WRIST STARP.STL",
+      "fingers/Index/INDEX 1.STL",
+      "fingers/Index/INDEX 2.STL",
+      "fingers/Index/INDEX 3.1.STL",
+      "fingers/Index/INDEX 3.2.STL",
+      "fingers/Index/INDEX 4.STL",
+      "fingers/Index/INDEX 5.1.STL",
+      "fingers/Index/INDEX 5.2.STL",
+      "fingers/Index/finger 1.1.STL",
+      "fingers/Index/finger 1.2.STL",
+      "fingers/Index/finger 2.STL",
+      "fingers/Index/finger 3.STL",
+      "fingers/Index/finger 4.STL",
+      "fingers/Index/support 1.STL",
+      "fingers/Index/support 2.1.STL",
+      "fingers/Index/support 2.2.STL",
+      "fingers/Index/support 3.1.STL",
+      "fingers/Index/support 3.2.STL",
+      "fingers/finger 2/a1.STL",
+      "fingers/finger 2/a2.STL",
+      "fingers/finger 2/a3.1.STL",
+      "fingers/finger 2/a3.2.STL",
+      "fingers/finger 2/a4.STL"
+    ],
+    "previewNote": "Previewing 24 of 82 STL parts; download the ZIP for all."
   },
   {
     "id": "assembly",
@@ -22,7 +59,17 @@ export const STL_GROUPS = [
     "description": "Palm base, wrist strap, and the five complete finger assemblies.",
     "zip": "/downloads/stl-assembly.zip",
     "fileCount": 7,
-    "sizeBytes": 3778191
+    "sizeBytes": 3778191,
+    "previewPaths": [
+      "BASE.STL",
+      "FINGER 2.STL",
+      "FINGER 3.STL",
+      "FINGER 4.STL",
+      "INDEX.STL",
+      "THUMB.STL",
+      "WRIST STARP.STL"
+    ],
+    "previewNote": "Previewing all 7 STL parts in this group."
   },
   {
     "id": "finger-cad",
@@ -30,7 +77,34 @@ export const STL_GROUPS = [
     "description": "All thumb, index, and finger 2-4 bridge/linkage/screw STL components.",
     "zip": "/downloads/stl-finger-cad.zip",
     "fileCount": 80,
-    "sizeBytes": 1523626
+    "sizeBytes": 1523626,
+    "previewPaths": [
+      "fingers/Index/INDEX 1.STL",
+      "fingers/Index/INDEX 2.STL",
+      "fingers/Index/INDEX 3.1.STL",
+      "fingers/Index/INDEX 3.2.STL",
+      "fingers/Index/INDEX 4.STL",
+      "fingers/Index/INDEX 5.1.STL",
+      "fingers/Index/INDEX 5.2.STL",
+      "fingers/Index/finger 1.1.STL",
+      "fingers/Index/finger 1.2.STL",
+      "fingers/Index/finger 2.STL",
+      "fingers/Index/finger 3.STL",
+      "fingers/Index/finger 4.STL",
+      "fingers/Index/support 1.STL",
+      "fingers/Index/support 2.1.STL",
+      "fingers/Index/support 2.2.STL",
+      "fingers/Index/support 3.1.STL",
+      "fingers/Index/support 3.2.STL",
+      "fingers/finger 2/a1.STL",
+      "fingers/finger 2/a2.STL",
+      "fingers/finger 2/a3.1.STL",
+      "fingers/finger 2/a3.2.STL",
+      "fingers/finger 2/a4.STL",
+      "fingers/finger 2/a5.1.STL",
+      "fingers/finger 2/a5.2.STL"
+    ],
+    "previewNote": "Previewing 24 of 80 STL parts; download the ZIP for all."
   },
   {
     "id": "urdf-sliced",
@@ -38,7 +112,30 @@ export const STL_GROUPS = [
     "description": "Sliced finger phalanx STLs used by the RViz kinematic model.",
     "zip": "/downloads/stl-urdf-sliced.zip",
     "fileCount": 20,
-    "sizeBytes": 1095761
+    "sizeBytes": 1095761,
+    "previewPaths": [
+      "urdf_sliced/finger2_phalanx1.STL",
+      "urdf_sliced/finger2_phalanx2.STL",
+      "urdf_sliced/finger2_phalanx3.STL",
+      "urdf_sliced/finger2_phalanx4.STL",
+      "urdf_sliced/finger3_phalanx1.STL",
+      "urdf_sliced/finger3_phalanx2.STL",
+      "urdf_sliced/finger3_phalanx3.STL",
+      "urdf_sliced/finger3_phalanx4.STL",
+      "urdf_sliced/finger4_phalanx1.STL",
+      "urdf_sliced/finger4_phalanx2.STL",
+      "urdf_sliced/finger4_phalanx3.STL",
+      "urdf_sliced/finger4_phalanx4.STL",
+      "urdf_sliced/index_phalanx1.STL",
+      "urdf_sliced/index_phalanx2.STL",
+      "urdf_sliced/index_phalanx3.STL",
+      "urdf_sliced/index_phalanx4.STL",
+      "urdf_sliced/thumb_phalanx1.STL",
+      "urdf_sliced/thumb_phalanx2.STL",
+      "urdf_sliced/thumb_phalanx3.STL",
+      "urdf_sliced/thumb_phalanx4.STL"
+    ],
+    "previewNote": "Previewing all 20 STL parts in this group."
   }
 ];
 

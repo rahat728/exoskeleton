@@ -241,3 +241,22 @@ tr:last-child td { border-bottom: 0; }
 .stl-table th { position: sticky; top: 0; background: #f1f6f9; font-size: 0.78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .stl-table code { font-size: 0.82rem; }
 .stl-empty { padding: 16px; font-size: 0.88rem; }
+.stl-preview-btn { cursor: pointer; font: inherit; font-size: 0.8rem; font-weight: 700; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--accent); background: rgba(15,118,110,.08); color: #0f766e; white-space: nowrap; }
+.stl-preview-btn:hover { background: var(--accent); color: #fff; }
+.stl-table .stl-preview-btn { padding: 4px 10px; font-size: 0.76rem; }
+
+/* /stl: interactive 3D STL preview modal */
+.stl-modal { position: fixed; inset: 0; z-index: 1000; background: rgba(10,16,24,.78); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.stl-modal-panel { width: min(1040px, 100%); background: #1b222a; color: #e9f0f6; border: 1px solid #3a4652; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.45); }
+.stl-modal-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #3a4652; }
+.stl-modal-head div:first-child { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.stl-modal-head strong { font-size: 0.88rem; }
+.stl-modal-head span { font-size: 0.82rem; color: #a9bccb; }
+.stl-modal-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.stl-modal .stl-chip { background: #2a3440; color: #dce7f0; border-color: #465563; text-decoration: none; display: inline-block; font-size: 0.76rem; padding: 5px 10px; }
+.stl-modal .stl-chip:hover { background: #3a4a5a; color: #fff; }
+.stl-canvas-host { position: relative; width: 100%; height: min(68vh, 560px); min-height: 320px; }
+.stl-canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.stl-canvas:active { cursor: grabbing; }
+.stl-canvas-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; font-size: 0.9rem; color: #c4d2df; pointer-events: none; }
+.stl-modal-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 10px 16px; border-top: 1px solid #3a4652; font-size: 0.78rem; color: #a9bccb; }

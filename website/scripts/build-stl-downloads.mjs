@@ -134,14 +134,28 @@ const groups = [
   },
 ];
 
-const built = groups.map((g) => ({
-  id: g.id,
-  title: g.title,
-  description: g.description,
-  zip: `/downloads/${g.zip}`,
-  fileCount: zip(g.zip, g.files, g.portableUrdf).count,
-  sizeBytes: statSync(join(downloadsDir, g.zip)).size,
-}));
+const previewPathsFor = (groupId, files) => {
+  if (groupId === "all" || groupId === "assembly") return files.filter((f) => inGroup(f, "assembly"));
+  if (groupId === "urdf-sliced") return files;
+  return files.slice(0, 24);
+};
+
+const built = groups.map((g) => {
+  const previewPaths = previewPathsFor(g.id, g.files);
+  return {
+    id: g.id,
+    title: g.title,
+    description: g.description,
+    zip: `/downloads/${g.zip}`,
+    fileCount: zip(g.zip, g.files, g.portableUrdf).count,
+    sizeBytes: statSync(join(downloadsDir, g.zip)).size,
+    previewPaths,
+    previewNote:
+      previewPaths.length < g.files.length
+        ? `Previewing ${previewPaths.length} of ${g.files.length} STL parts; download the ZIP for all.`
+        : `Previewing all ${previewPaths.length} STL parts in this group.`,
+  };
+});
 
 const primaryGroup = (rel) => {
   if (!rel.includes("/")) return "assembly";

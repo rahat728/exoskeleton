@@ -11,7 +11,7 @@ const GROUP_LABELS = {
 
 const kb = (bytes) => `${Math.max(1, Math.round(bytes / 1024))} KB`;
 
-export default function StlBrowser({ groups, files }) {
+export default function StlBrowser({ groups, files, onPreview }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
 
@@ -59,7 +59,7 @@ export default function StlBrowser({ groups, files }) {
       </div>
 
       <p className="muted stl-count">
-        Showing {rows.length} of {files.length} STL parts. Each row links to the ZIP that contains it.
+        Showing {rows.length} of {files.length} STL parts. Preview any part in 3D or download the ZIP that contains it.
       </p>
 
       <div className="stl-table-wrap">
@@ -70,6 +70,7 @@ export default function StlBrowser({ groups, files }) {
               <th>Group</th>
               <th>Size</th>
               <th>URDF</th>
+              <th>3D view</th>
               <th>Download</th>
             </tr>
           </thead>
@@ -80,6 +81,22 @@ export default function StlBrowser({ groups, files }) {
                 <td>{GROUP_LABELS[f.group]}</td>
                 <td>{kb(f.sizeBytes)}</td>
                 <td>{f.inUrdf ? "yes" : "—"}</td>
+                <td>
+                  <button
+                    type="button"
+                    className="stl-preview-btn"
+                    onClick={() =>
+                      onPreview({
+                        title: f.path,
+                        zip: zipFor(f.group),
+                        paths: [f.path],
+                        note: "",
+                      })
+                    }
+                  >
+                    Preview 3D
+                  </button>
+                </td>
                 <td>
                   <a href={zipFor(f.group)} download>
                     {groupZip(f.group)?.zip.split("/").pop()}
