@@ -51,6 +51,7 @@ NEXT_PUBLIC_BASE_PATH=/exoskeleton bun run build   # GitHub Pages static export
 
 ## Conventions / guardrails
 - Any paper text/number/figure/caption/reference change goes into `website/src/lib/conferencePaper.js` ONLY; `/paper` PDF and `/paper-guide` Example 1 both render from it (never duplicate prose in JSX). After editing, run `cd website && bun scripts/build-paper-pdf.mjs` to rebuild `public/docs/conference-paper.pdf`.
+- `/paper` renders the PDF via pdf.js canvases (`components/PdfViewer.js`, worker at `public/docs/pdf.worker.min.mjs` copied from `node_modules/pdfjs-dist/build/`); do not replace with a native `<iframe>` PDF embed — it renders blank in some browsers/static export. Nav/Footer and the floating "Download PDF" button stay visible.
 - If you change URDF joint names/ranges or mesh paths: update `scripts/esp32_hand_bridge.py`, launch assumptions, and docs/website content that references them.
 - If you change servo mapping/limits/pins/API: update firmware `.ino`, `scripts/esp32_hand_bridge.py`, README, and `docs/CONTEXT_BACK.md` together.
 - Treat `website/` as human-facing presentation; keep canonical technical facts in code + `docs/CONTEXT_BACK.md` (avoid duplicating facts in many places).
