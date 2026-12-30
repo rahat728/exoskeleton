@@ -18,6 +18,15 @@ async function getZip(url) {
   return zipCache.get(url);
 }
 
+async function readStl(entries, zipUrl, path) {
+  let data = entries[`meshes/${path}`];
+  if (!data) {
+    const allZip = zipUrl.replace(/\/downloads\/[^/]+$/, "/downloads/exoskeleton-stl-all.zip");
+    if (allZip !== zipUrl) data = (await getZip(allZip))[`meshes/${path}`];
+  }
+  return data || null;
+}
+
 const COLORS = [0xf2b134, 0x4db6ac, 0x5c9ce6, 0xe07a5f, 0x9b8bd4, 0x8bc34a, 0xe57390];
 
 export default function StlViewer({ preview, onClose }) {
@@ -52,14 +61,17 @@ export default function StlViewer({ preview, onClose }) {
       let missing = 0;
       const box = new THREE.Box3();
 
-      preview.paths.forEach((path, i) => {
-        const data = entries[`meshes/${path}`];
+      for (let i = 0; i < preview.paths.length; i++) {
+        const path = preview.paths[i];
+        const data = await readStl(entries, preview.zip, path);
         if (!data) {
           missing++;
-          return;
+          continue;
         }
         const buf = data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
         const geometry = loader.parse(buf);
+        // Some CAD exports (e.g. urdf_sliced/*.STL) store zero facet normals; recompute from vertices.
+        geometry.computeVertexNormals();
         geometry.computeBoundingBox();
         box.union(geometry.boundingBox);
         const material = new THREE.MeshStandardMaterial({
@@ -72,7 +84,7 @@ export default function StlViewer({ preview, onClose }) {
         materials.push(material);
         group.add(new THREE.Mesh(geometry, material));
         triangles += geometry.attributes.position.count / 3;
-      });
+      }
 
       if (!group.children.length) throw new Error("No STL data found in the selected ZIP.");
 
@@ -113,8 +125,10 @@ export default function StlViewer({ preview, onClose }) {
       controls.dampingFactor = 0.08;
 
       const fit = () => {
-        const dist = 215;
-        camera.position.set(dist * 0.8, dist * 0.55, dist * 0.9);
+        pivot.updateMatrixWorld(true);
+        const sphere = new THREE.Box3().setFromObject(pivot).getBoundingSphere(new THREE.Sphere());
+        const dist = (sphere.radius || 60) / Math.sin((camera.fov * Math.PI) / 360) * 1.15;
+        camera.position.set(0.72, 0.42, 0.82).normalize().multiplyScalar(dist);
         controls.target.set(0, 0, 0);
         controls.update();
       };

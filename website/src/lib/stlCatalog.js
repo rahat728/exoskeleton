@@ -16,7 +16,7 @@ export const STL_GROUPS = [
       "THUMB.STL",
       "WRIST STARP.STL"
     ],
-    "previewNote": "Previewing 7 of 107 STL parts; download the ZIP for all."
+    "previewNote": "Showing the 7 root assembly STLs (complete hand). Download the ZIP for all 107 parts."
   },
   {
     "id": "urdf-ready",
@@ -44,14 +44,9 @@ export const STL_GROUPS = [
       "fingers/Index/support 2.1.STL",
       "fingers/Index/support 2.2.STL",
       "fingers/Index/support 3.1.STL",
-      "fingers/Index/support 3.2.STL",
-      "fingers/finger 2/a1.STL",
-      "fingers/finger 2/a2.STL",
-      "fingers/finger 2/a3.1.STL",
-      "fingers/finger 2/a3.2.STL",
-      "fingers/finger 2/a4.STL"
+      "fingers/Index/support 3.2.STL"
     ],
-    "previewNote": "Previewing 24 of 82 STL parts; download the ZIP for all."
+    "previewNote": "Showing base, wrist strap, and 17 index-finger URDF parts. Download the ZIP for all 82."
   },
   {
     "id": "assembly",
@@ -79,32 +74,25 @@ export const STL_GROUPS = [
     "fileCount": 80,
     "sizeBytes": 1523626,
     "previewPaths": [
-      "fingers/Index/INDEX 1.STL",
-      "fingers/Index/INDEX 2.STL",
-      "fingers/Index/INDEX 3.1.STL",
-      "fingers/Index/INDEX 3.2.STL",
-      "fingers/Index/INDEX 4.STL",
-      "fingers/Index/INDEX 5.1.STL",
-      "fingers/Index/INDEX 5.2.STL",
-      "fingers/Index/finger 1.1.STL",
-      "fingers/Index/finger 1.2.STL",
-      "fingers/Index/finger 2.STL",
-      "fingers/Index/finger 3.STL",
-      "fingers/Index/finger 4.STL",
-      "fingers/Index/support 1.STL",
-      "fingers/Index/support 2.1.STL",
-      "fingers/Index/support 2.2.STL",
-      "fingers/Index/support 3.1.STL",
-      "fingers/Index/support 3.2.STL",
-      "fingers/finger 2/a1.STL",
-      "fingers/finger 2/a2.STL",
-      "fingers/finger 2/a3.1.STL",
-      "fingers/finger 2/a3.2.STL",
-      "fingers/finger 2/a4.STL",
-      "fingers/finger 2/a5.1.STL",
-      "fingers/finger 2/a5.2.STL"
+      "fingers/finger 3/a1.STL",
+      "fingers/finger 3/a2.STL",
+      "fingers/finger 3/a3.1.STL",
+      "fingers/finger 3/a3.2.STL",
+      "fingers/finger 3/a4.STL",
+      "fingers/finger 3/a5.1.STL",
+      "fingers/finger 3/a5.2.STL",
+      "fingers/finger 3/b1.STL",
+      "fingers/finger 3/b2.1.STL",
+      "fingers/finger 3/b2.2.STL",
+      "fingers/finger 3/b3.1.STL",
+      "fingers/finger 3/b3.2.STL",
+      "fingers/finger 3/c1.1.STL",
+      "fingers/finger 3/c1.2.STL",
+      "fingers/finger 3/c2.STL",
+      "fingers/finger 3/c3.STL",
+      "fingers/finger 3/c4.STL"
     ],
-    "previewNote": "Previewing 24 of 80 STL parts; download the ZIP for all."
+    "previewNote": "Showing the 17 individual CAD parts of finger 3. Download the ZIP for all 80."
   },
   {
     "id": "urdf-sliced",
@@ -191,561 +179,561 @@ export const STL_FILES = [
   },
   {
     "path": "fingers/Index/INDEX 1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 34084,
     "inUrdf": true
   },
   {
     "path": "fingers/Index/INDEX 2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/Index/INDEX 3.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/Index/INDEX 3.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/Index/INDEX 4.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 44484,
     "inUrdf": true
   },
   {
     "path": "fingers/Index/INDEX 5.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22484,
     "inUrdf": true
   },
   {
     "path": "fingers/Index/INDEX 5.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22484,
     "inUrdf": true
   },
   {
     "path": "fingers/Index/finger 1.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 73284,
     "inUrdf": true
   },
   {
     "path": "fingers/Index/finger 1.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 73284,
     "inUrdf": true
   },
   {
     "path": "fingers/Index/finger 2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 118184,
     "inUrdf": true
   },
   {
     "path": "fingers/Index/finger 3.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 153684,
     "inUrdf": true
   },
   {
     "path": "fingers/Index/finger 4.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 100684,
     "inUrdf": true
   },
   {
     "path": "fingers/Index/support 1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 44484,
     "inUrdf": true
   },
   {
     "path": "fingers/Index/support 2.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/Index/support 2.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/Index/support 3.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/Index/support 3.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 2/a1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 34084,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 2/a2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 2/a3.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 2/a3.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 2/a4.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 44484,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 2/a5.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22484,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 2/a5.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22484,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 2/b1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 44484,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 2/b2.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 2/b2.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 2/b3.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 2/b3.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 2/c1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 146484,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 2/c2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 118184,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 2/c3.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 213584,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 2/c4.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 100684,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/a1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 34084,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/a2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/a3.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/a3.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/a4.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 44484,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/a5.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22484,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/a5.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22484,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/b1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 44484,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/b2.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/b2.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/b3.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/b3.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/c1.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 73284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/c1.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 73284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/c2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 118184,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/c3.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 153684,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 3/c4.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 100684,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/a1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 34084,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/a2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 14884,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/a3.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/a3.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/a4.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 44484,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/a5.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22484,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/a5.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22484,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/b1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 44484,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/b2.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/b2.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/b3.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/b3.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/c1.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 73284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/c1.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 73284,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/c2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 118184,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/c3.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 153684,
     "inUrdf": true
   },
   {
     "path": "fingers/finger 4/c4.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 100684,
     "inUrdf": true
   },
   {
     "path": "fingers/thumb/a1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 34084,
     "inUrdf": true
   },
   {
     "path": "fingers/thumb/a2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 44484,
     "inUrdf": true
   },
   {
     "path": "fingers/thumb/a3.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/thumb/a3.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/thumb/a4.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/thumb/a4.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/thumb/b1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/thumb/b2.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/thumb/b2.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 22284,
     "inUrdf": true
   },
   {
     "path": "fingers/thumb/c1.1.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 41084,
     "inUrdf": true
   },
   {
     "path": "fingers/thumb/c1.2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 169884,
     "inUrdf": true
   },
   {
     "path": "fingers/thumb/c2.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 99784,
     "inUrdf": true
   },
   {
     "path": "fingers/thumb/c3.STL",
-    "group": "urdf-sliced",
-    "zip": "/downloads/stl-urdf-sliced.zip",
+    "group": "finger-cad",
+    "zip": "/downloads/stl-finger-cad.zip",
     "sizeBytes": 125584,
     "inUrdf": true
   },

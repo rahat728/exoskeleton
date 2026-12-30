@@ -136,8 +136,19 @@ const groups = [
 
 const previewPathsFor = (groupId, files) => {
   if (groupId === "all" || groupId === "assembly") return files.filter((f) => inGroup(f, "assembly"));
+  if (groupId === "urdf-ready")
+    return files.filter(
+      (f) => f === "BASE.STL" || f === "WRIST STARP.STL" || f.startsWith("fingers/Index/")
+    );
+  if (groupId === "finger-cad") return files.filter((f) => f.startsWith("fingers/finger 3/"));
   if (groupId === "urdf-sliced") return files;
   return files.slice(0, 24);
+};
+
+const previewNotes = {
+  all: "Showing the 7 root assembly STLs (complete hand). Download the ZIP for all 107 parts.",
+  "urdf-ready": "Showing base, wrist strap, and 17 index-finger URDF parts. Download the ZIP for all 82.",
+  "finger-cad": "Showing the 17 individual CAD parts of finger 3. Download the ZIP for all 80.",
 };
 
 const built = groups.map((g) => {
@@ -151,15 +162,14 @@ const built = groups.map((g) => {
     sizeBytes: statSync(join(downloadsDir, g.zip)).size,
     previewPaths,
     previewNote:
-      previewPaths.length < g.files.length
-        ? `Previewing ${previewPaths.length} of ${g.files.length} STL parts; download the ZIP for all.`
-        : `Previewing all ${previewPaths.length} STL parts in this group.`,
+      previewNotes[g.id] ||
+      `Previewing all ${previewPaths.length} STL parts in this group.`,
   };
 });
 
 const primaryGroup = (rel) => {
   if (!rel.includes("/")) return "assembly";
-  if (rel.startsWith("meshes/fingers/")) return "finger-cad";
+  if (rel.startsWith("fingers/")) return "finger-cad";
   return "urdf-sliced";
 };
 
