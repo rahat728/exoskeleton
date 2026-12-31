@@ -39,7 +39,7 @@ export const FIGURES = {
   fig3: {
     n: 3,
     src: "/images/cad-linkage-mechanism.png",
-    layout: { span: "full", width: 0.30 },
+    layout: { span: "full", width: 0.27 },
     caption:
       "Fig. 3. CAD linkage mechanism that converts the rotation of one servo per finger into coordinated flexion and extension across the MCP, PIP, and DIP joints.",
   },
@@ -84,13 +84,13 @@ export const TABLES = {
   comparison: {
     n: "I",
     caption:
-      "TABLE I. Positioning against selected prior work (metrics are reported under their own protocols and are not directly comparable; NR = not reported).",
+      "TABLE I. Positioning against selected prior work. Reported metrics follow their respective evaluation protocols and are not directly comparable; cost scopes also differ; NR = not reported.",
     headers: ["Work", "Sensing / actuation", "Reported evaluation", "Cost"],
     rows: [
       ["Grandi et al. [3]", "Cable-driven, 3D printed", "SUS 71.88 +/- 13.78 (13 users)", "USD 528.70"],
       ["Saldajeno et al. [4]", "Flex-sensor soft glove / micro linear actuators", "RMSE < 9.03 deg", "NR"],
       ["Durairajah et al. [5]", "Flex-sensor glove / Arduino + servo", "Testing efficiency 92.75%", "NR"],
-      ["This work", "Flex sensor / ESP32 + PCA9685 + 5x MG90S", "Mean response about 176 ms (12 trials, index finger)", "BDT 4,812 (parts)"],
+      ["This work", "Flex-sensor characterization / ESP32 + PCA9685 + 5x MG90S", "Mean command-to-sensor-response latency about 176 ms (12 index-finger trials)", "BDT 4,812 (parts)"],
     ],
   },
   bom: {
@@ -254,17 +254,22 @@ export const PAPER_CONTENT = [
   {
     section: "related",
     type: "para",
-    text: "Research on hand exoskeletons for stroke rehabilitation spans rigid motorized frames, cable-driven gloves, and compliant soft actuators. Rigid and cable-driven designs provide structured finger guidance and relatively high fingertip force but are often costly, heavy, or mechanically complex. In response, Grandi et al. [3] developed a low-cost 3D-printed cable-driven exoskeleton with modular gauntlet parts and reported a System Usability Scale (SUS) score of 71.88 +/- 13.78 from 13 users at a component cost of USD 528.70. Soft pneumatic and tendon-driven devices improve comfort and conformability, yet they typically require pumps or complex cable routing and are harder to model kinematically.",
+    text: "Research on hand exoskeletons for stroke rehabilitation includes rigid motorized structures, cable-driven mechanisms, and compliant soft actuators. Rigid and cable-driven designs can provide structured guidance for finger movement, although their mechanical structures and actuation mechanisms may increase system complexity and fabrication requirements. For example, Grandi et al. [3] developed a low-cost, three-dimensional-printed cable-driven exoskeleton with modular gauntlet components. Their evaluation reported a System Usability Scale (SUS) score of 71.88 +/- 13.78 from 13 users, with a component cost of USD 528.70. Other approaches, including soft pneumatic and tendon-driven devices, have also been investigated to improve conformity and comfort, although their implementation may involve additional actuation or routing complexity.",
   },
   {
     section: "related",
     type: "para",
-    text: "Several researchers have explored flex-sensor-based rehabilitation systems. Saldajeno et al. [4] developed a hand exoskeleton in which flex sensors in a soft glove drive the exoskeleton actuators through a microcontroller, reproducing individual finger flexion and extension with a reported root-mean-square error (RMSE) below 9.03 degrees. A low-cost exoskeleton using an Arduino Nano and Bluetooth communication employed a flex-sensor glove on the unaffected hand to control servo motors on the affected hand, reporting a testing efficiency of 92.75% [5]. Other work has integrated flex sensors with finger and wrist exoskeletons for stroke rehabilitation [6], [7]. Alternative intention-sensing and actuation strategies include sensor gloves with artificial muscles [8], EMG-based intention detection with force sensing [9], and bilateral robotic gloves for hemiparesis [10].",
+    text: "Flex-sensor-based systems have also been explored for hand rehabilitation. Saldajeno et al. [4] developed a hand exoskeleton using a sensorized soft glove, in which flex sensors measured finger bending and provided input to the actuation system. They reported a root-mean-square error (RMSE) below 9.03 deg. Durairajah et al. [5] developed a low-cost hand exoskeleton using an Arduino Nano and Bluetooth communication, where a flex-sensor glove worn on the unaffected hand controlled servo motors on the affected hand. Their study reported a testing efficiency of 92.75%. Other studies have investigated the integration of flex sensors with finger and wrist exoskeletons for stroke rehabilitation [6], [7].",
   },
   {
     section: "related",
     type: "para",
-    text: "These studies show that flex-sensor control is feasible for assistive hand rehabilitation, but limitations remain. Existing systems often cover only a few joints or movement patterns, use simple control strategies, or report limited quantitative evaluation of tracking accuracy and response time. Cost, mechanical simplicity, ease of fabrication, and reproducibility are also rarely addressed together. In contrast, this work builds and characterizes a five-finger 3D-printed linkage prototype with an ESP32/PCA9685 control stack, finger-specific angle limits, a ROS 2 kinematic model, and a measured response-time and cost baseline, while explicitly stating that closed-loop sensor-driven control and clinical testing remain future work. Because the reported metrics differ (RMSE, testing efficiency, response time), the rows in Table I are not compared directly as performance rankings.",
+    text: "Alternative approaches to hand-motion assistance include sensor gloves combined with artificial muscles [8], EMG-based intention detection with force sensing [9], and bilateral robotic gloves for individuals with hemiparesis [10]. These studies demonstrate different approaches to sensing, actuation, and movement assistance. However, their reported evaluation metrics and system configurations vary, making direct performance comparisons difficult. Across the selected studies, differences in mechanical design, sensing arrangements, actuation methods, and evaluation protocols highlight the need to consider fabrication cost, implementation complexity, and quantitative response characterization when developing assistive hand-exoskeleton prototypes.",
+  },
+  {
+    section: "related",
+    type: "para",
+    text: "In contrast, this work presents a five-finger, 3D-printed linkage prototype using an ESP32/PCA9685 control architecture and five MG90S servos. Its scope includes finger-specific servo-angle limits, a ROS 2/RViz model for kinematic visualization, flex-sensor characterization, and preliminary measurement of command-to-sensor-response latency and prototype component cost. The reported evaluation is limited to bench-level testing on one healthy volunteer. Closed-loop sensor-driven control, tracking accuracy, fingertip-force measurement, and clinical evaluation are not claimed as validated outcomes. Since the selected prior studies report different metrics, including usability, RMSE, and testing efficiency, the values presented in Table I are retained under their respective evaluation protocols and are not used as direct performance rankings.",
   },
   {
     section: "related",

@@ -24,10 +24,10 @@ const PROFILES = {
     page: "A4",
     width: "210mm",
     height: "297mm",
-    padding: "7.5mm 11.5mm 6.5mm",
+    padding: "7mm 11.5mm 6mm",
     vars: {
       "--body-size": "8.6pt",
-      "--body-leading": "1.21",
+      "--body-leading": "1.16",
       "--title-size": "12pt",
       "--author-size": "8.2pt",
       "--affil-size": "7.2pt",
@@ -39,7 +39,7 @@ const PROFILES = {
       "--table-size": "7pt",
       "--ref-size": "7.4pt",
       "--col-gap": "4.8mm",
-      "--p-gap": "3.5px",
+      "--p-gap": "2.5px",
       "--fig-scale": "1",
     },
   },
@@ -68,7 +68,7 @@ const PROFILES = {
     },
     // IEEEtran 10pt on US Letter needs 7 balanced pages for the same content.
     // Element indices refer to PAPER_CONTENT; no prose is duplicated or altered.
-    breaks: [0, 8, 14, 21, 29, 36, 43, 48],
+    breaks: [0, 8, 14, 21, 29, 36, 43, 49],
   },
 };
 
@@ -242,15 +242,15 @@ body { font-family: "Times New Roman", Times, "Liberation Serif", Georgia, serif
 .paper-p { margin: 0 0 var(--p-gap); }
 .paper-ref { margin: 0 0 2px; font-size: var(--ref-size); line-height: 1.22;
   text-indent: -1.4em; padding-left: 1.4em; text-align: left; }
-.paper-figure { max-width: 100%; margin: 3px auto 5px; break-inside: avoid; text-align: left; }
+.paper-figure { max-width: 100%; margin: 2px auto 3px; break-inside: avoid; text-align: left; }
 .paper-figure img { width: 100%; height: auto; display: block; }
 .paper-figure figcaption { font-size: var(--caption-size); line-height: 1.24; color: #222;
   margin-top: 2px; text-align: left; }
-.paper-table { margin: 3px 0 5px; break-inside: avoid; }
+.paper-table { margin: 2px 0 3px; break-inside: avoid; }
 .paper-table figcaption { font-size: var(--caption-size); font-weight: 700; letter-spacing: .03em;
   text-transform: uppercase; color: #000; margin-bottom: 2px; text-align: left; }
 .paper-table table { width: 100%; border-collapse: collapse; font-size: var(--table-size); line-height: 1.18; margin: 0; text-align: left; }
-.paper-table th, .paper-table td { padding: .5px 3px; border-bottom: .5px solid #d7d7d7;
+.paper-table th, .paper-table td { padding: .4px 3px; border-bottom: .5px solid #d7d7d7;
   color: #111; text-align: left; white-space: normal; }
 .paper-table thead tr { border-top: 1px solid #111; border-bottom: .8px solid #111; }
 .paper-table th { font-weight: 700; color: #000; }
