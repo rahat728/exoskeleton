@@ -15,55 +15,66 @@ export const PAPER_META = {
     "Department of Mechatronics Engineering, Khulna University of Engineering and Technology (KUET), Khulna, Bangladesh",
   venue:
     "Conference Paper Draft - MTE 4108 Sessional on Design of Mechatronics System, KUET, 2026",
-  shortHead: "Active Flex Sensor-Based Assistive Hand Exoskeleton for Stroke Rehabilitation",
+  shortHead: "A. Rahat et al.: Flex Sensor-Based Assistive Hand Exoskeleton",
 };
 
+// layout.span ("full" | "column") and layout.width (fraction of the available
+// full/column text width) are presentation hints shared by the CSS PDF builder
+// and a future IEEEtran LaTeX export; they do not alter research content.
 export const FIGURES = {
   fig1: {
     n: 1,
     src: "/images/system-architecture.png",
+    layout: { span: "full", width: 0.60 },
     caption:
       "Fig. 1. Sense-process-actuate-communicate architecture: flex-sensor voltage divider, ESP32 ADC and filtering, PCA9685 12-bit PWM driver over I2C, five MG90S servos, and USB-serial GUI monitoring.",
   },
   fig2: {
     n: 2,
     src: "/images/hand-skeleton.jpg",
+    layout: { span: "full", width: 0.42 },
     caption:
       "Fig. 2. Assembled 3D-printed PLA five-finger hand exoskeleton mounted on a common base with a wrist strap; one MG90S servo drives each finger through a linkage.",
   },
   fig3: {
     n: 3,
     src: "/images/cad-linkage-mechanism.png",
+    layout: { span: "full", width: 0.30 },
     caption:
       "Fig. 3. CAD linkage mechanism that converts the rotation of one servo per finger into coordinated flexion and extension across the MCP, PIP, and DIP joints.",
   },
   fig4: {
     n: 4,
     src: "/images/rviz-simulation.png",
+    layout: { span: "full", width: 0.53 },
     caption:
       "Fig. 4. ROS 2 / RViz visualization of the URDF kinematic model used to verify finger trajectories and joint limits before physical testing.",
   },
   fig5: {
     n: 5,
     src: "/images/circuit-diagram.png",
+    layout: { span: "full", width: 0.38 },
     caption:
       "Fig. 5. Wiring topology: ESP32 GPIO21/22 (I2C) to PCA9685 channels 0-4, separate 5 V servo rail at PCA9685 V+, and common ground with the ESP32.",
   },
   fig6: {
     n: 6,
     src: "/images/fig10-bend-vs-resistance.png",
+    layout: { span: "full", width: 0.32 },
     caption:
       "Fig. 6. Flex-sensor bend percentage versus calculated resistance for the 15 recorded samples, with the linear consistency fit Bend (%) = 0.169 * R + 0.41.",
   },
   fig7: {
     n: 7,
     src: "/images/fig15-response-time.png",
+    layout: { span: "full", width: 0.70 },
     caption:
       "Fig. 7. Per-trial response time and distribution (index finger, 12 trials; range 121-208 ms, mean about 176 ms, median about 182 ms).",
   },
   fig8: {
     n: 8,
     src: "/images/fig16-step-response.png",
+    layout: { span: "full", width: 0.55 },
     caption:
       "Fig. 8. Step response to a 100-degree command: ADC falls from about 4000 counts, begins to change about 0.15 s after the command, and settles near 2500 counts after about 1 s.",
   },
@@ -409,12 +420,12 @@ export const PAPER_CONTENT = [
     section: "results",
     type: "figure",
     key: "fig8",
+    pageBreakBefore: true,
   },
   {
     section: "results",
     type: "subheading",
     text: "C. Torque Sufficiency, Cost, and Limitations",
-    pageBreakBefore: true,
   },
   {
     section: "results",
@@ -461,7 +472,7 @@ export const PAPER_CONTENT = [
   {
     section: "references",
     type: "reference",
-    text: "[2] J. A. Kleim and T. A. Jones, \"Principles of experience-dependent neural plasticity: implications for rehabilitation after brain damage,\" J. Speech, Lang., Hear. Res., vol. 51, no. 1, pp. S225-S239, 2008.",
+    text: "[2] J. A. Kleim and T. A. Jones, \"Principles of experience-dependent neural plasticity: Implications for rehabilitation after brain damage,\" J. Speech, Lang., Hear. Res., vol. 51, no. 1, pp. S225-S239, 2008, doi: 10.1044/1092-4388(2008/018).",
   },
   {
     section: "references",
@@ -491,7 +502,7 @@ export const PAPER_CONTENT = [
   {
     section: "references",
     type: "reference",
-    text: "[8] Z. Wang, M. Takahashi, and H. Koike, \"Sensor glove implemented with artificial muscle set for hand rehabilitation,\" Proc. Augmented Humans Int. Conf., 2020. [Online]. Available: https://www.vogue.cs.titech.ac.jp/projects/digitalsports/rehabilitationglove",
+    text: "[8] B. Wang, N. Takahashi, and H. Koike, \"Sensor glove implemented with artificial muscle set for hand rehabilitation,\" in Proc. Augmented Humans Int. Conf. (AHs '20), Kaiserslautern, Germany, 2020, pp. 1-4, doi: 10.1145/3384657.3384791.",
   },
   {
     section: "references",
@@ -501,7 +512,7 @@ export const PAPER_CONTENT = [
   {
     section: "references",
     type: "reference",
-    text: "[10] \"Pengembangan sistem rehabilitasi gerakan tangan bilateral menggunakan robotic glove untuk penderita hemiparesis,\" ITS Surabaya, 2024. [Online]. Available: https://repository.its.ac.id/103560",
+    text: "[10] N. D. Fatma, \"Pengembangan sistem rehabilitasi gerakan tangan bilateral menggunakan robotic glove untuk penderita hemiparesis,\" Undergraduate thesis, Institut Teknologi Sepuluh Nopember (ITS), Surabaya, Indonesia, 2023, 55 pp. [Online]. Available: https://repository.its.ac.id/103560",
   },
 ];
 
