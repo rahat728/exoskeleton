@@ -25,14 +25,14 @@ export const FIGURES = {
   fig1: {
     n: 1,
     src: "/images/system-architecture.png",
-    layout: { span: "full", width: 0.60 },
+    layout: { span: "full", width: 0.52 },
     caption:
       "Fig. 1. Sense-process-actuate-communicate architecture: flex-sensor voltage divider, ESP32 ADC and filtering, PCA9685 12-bit PWM driver over I2C, five MG90S servos, and USB-serial GUI monitoring.",
   },
   fig2: {
     n: 2,
     src: "/images/hand-skeleton.jpg",
-    layout: { span: "full", width: 0.42 },
+    layout: { span: "full", width: 0.34 },
     caption:
       "Fig. 2. Assembled 3D-printed PLA five-finger hand exoskeleton mounted on a common base with a wrist strap; one MG90S servo drives each finger through a linkage.",
   },
@@ -212,17 +212,27 @@ export const PAPER_CONTENT = [
   {
     section: "intro",
     type: "para",
-    text: "Stroke is one of the leading causes of death and long-term disability worldwide, and the number of survivors living with persistent impairments continues to grow [1]. Among these impairments, hand dysfunction is particularly disabling because the hand is central to grasping, manipulation, self-care, and work. Many survivors do not fully recover hand function without intensive rehabilitation. Evidence from motor-rehabilitation research shows that high-repetition, task-oriented training promotes motor relearning and neuroplasticity, making repetitive practice a key component of recovery [2].",
+    text: "Stroke is a major cause of long-term disability worldwide, and many survivors experience persistent functional impairments [1]. Among these impairments, hand dysfunction is particularly disabling because the hand plays an essential role in grasping, object manipulation, self-care, and daily activities. Recovery of hand function often requires prolonged and repetitive rehabilitation. Evidence from motor-rehabilitation research suggests that high-repetition, task-oriented training can support motor relearning and neuroplasticity, making repetitive practice an important component of rehabilitation [2].",
   },
   {
     section: "intro",
     type: "para",
-    text: "Conventional hand rehabilitation relies on one-to-one sessions with trained therapists. Although this approach remains essential, it is labor-intensive and limited by therapist availability, session length, and cost. Sustaining intensive therapy after hospital discharge is especially difficult for patients who live far from rehabilitation centers or in regions with few specialists. Robot-assisted rehabilitation has therefore attracted growing attention as a way to provide repetitive, consistent assistance. In particular, wearable hand exoskeletons can guide finger movements over long training sessions. However, many commercial and research-grade systems use specialized actuators, custom mechanical structures, and sophisticated sensing and control, which raises acquisition, maintenance, and fabrication costs [3]. As a result, there is a need for a low-cost, reproducible platform built from readily available components [6], [7].",
+    text: "Conventional hand rehabilitation typically involves one-to-one sessions with trained therapists. Although this approach remains essential, it is labor-intensive and can be limited by therapist availability, session duration, and treatment cost. Maintaining intensive rehabilitation after hospital discharge can be particularly challenging for patients living far from rehabilitation centers or in areas with limited access to specialized care. Robot-assisted rehabilitation has therefore attracted increasing attention as a means of providing repetitive and consistent movement assistance. Wearable hand exoskeletons, in particular, can guide finger movements and support repetitive hand-motion exercises.",
   },
   {
     section: "intro",
     type: "para",
-    text: "This paper presents a five-finger active hand exoskeleton built around an ESP32, a PCA9685 PWM driver, and five MG90S servos on a 3D-printed PLA linkage, with flex-sensor-based finger-bend measurement and a ROS 2/RViz kinematic model. The main contributions are: (i) a low-cost five-finger linkage design with per-finger servo limits, (ii) an ESP32 control stack with GUI, Auto Cycle, Web UI, and ROS 2 bridge interfaces, (iii) kinematic validation in RViz prior to hardware operation, and (iv) a preliminary bench characterization of flex-sensor response time and total cost on one healthy volunteer. Sensor-driven leader-follower control and clinical evaluation are explicitly left for future work. The remainder of this paper is organized as follows: Section II reviews related work, Section III describes methodology, Section IV details implementation, Section V reports results and discussion, and Section VI concludes the paper.",
+    text: "However, many commercial and research-grade systems rely on specialized actuators, custom mechanical structures, and sophisticated sensing and control methods, which can increase acquisition, maintenance, and fabrication costs [3]. These limitations motivate the development of low-cost and reproducible platforms using readily available components [6], [7].",
+  },
+  {
+    section: "intro",
+    type: "para",
+    text: "This paper presents the design and preliminary bench evaluation of a five-finger assistive hand exoskeleton based on an ESP32 controller, a PCA9685 PWM driver, five MG90S servos, and a 3D-printed PLA linkage mechanism. The system incorporates flex-sensor circuit characterization for finger-bending measurement and a ROS 2/RViz model for kinematic visualization. The main contributions of this work are: (i) the design and fabrication of a low-cost, five-finger linkage mechanism with individual servo-angle limits; (ii) an ESP32-based control architecture with graphical and software interfaces for commanded servo actuation and monitoring; (iii) a ROS 2/RViz model for visualizing the exoskeleton's joint motion; and (iv) preliminary bench characterization of command-to-sensor-response latency and prototype component cost. Sensor-driven leader-follower control and clinical evaluation remain future work.",
+  },
+  {
+    section: "intro",
+    type: "para",
+    text: "The remainder of this paper is organized as follows: Section II reviews related work, Section III describes the methodology, Section IV presents the implementation, Section V reports the results and discussion, and Section VI concludes the paper.",
   },
   {
     section: "intro",

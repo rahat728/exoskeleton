@@ -27,7 +27,7 @@ const PROFILES = {
     padding: "7.5mm 11.5mm 6.5mm",
     vars: {
       "--body-size": "8.6pt",
-      "--body-leading": "1.23",
+      "--body-leading": "1.21",
       "--title-size": "12pt",
       "--author-size": "8.2pt",
       "--affil-size": "7.2pt",
@@ -68,7 +68,7 @@ const PROFILES = {
     },
     // IEEEtran 10pt on US Letter needs 7 balanced pages for the same content.
     // Element indices refer to PAPER_CONTENT; no prose is duplicated or altered.
-    breaks: [0, 7, 16, 24, 32, 39, 46],
+    breaks: [0, 8, 14, 21, 29, 36, 43, 48],
   },
 };
 
