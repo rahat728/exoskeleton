@@ -9,13 +9,13 @@
 // Honest scope: bench feasibility on one healthy volunteer with a relaxed hand.
 
 export const PAPER_META = {
-  title: "Active Flex Sensor-Based Assistive Hand Exoskeleton for Stroke Rehabilitation",
+  title: "Design and Preliminary Evaluation of a Five-Finger Assistive Hand Exoskeleton with Flex Sensor Characterization",
   authors: "Asifuzzaman Rahat, Kazi Ayatullah, Bishwajit Paul, Nafis Fuad, and Arnob Roy, Group 05",
   affiliation:
     "Department of Mechatronics Engineering, Khulna University of Engineering and Technology (KUET), Khulna, Bangladesh",
   venue:
     "Conference Paper Draft - MTE 4108 Sessional on Design of Mechatronics System, KUET, 2026",
-  shortHead: "A. Rahat et al.: Flex Sensor-Based Assistive Hand Exoskeleton",
+  shortHead: "A. Rahat et al.: Five-Finger Assistive Hand Exoskeleton",
 };
 
 // layout.span ("full" | "column") and layout.width (fraction of the available
@@ -198,8 +198,8 @@ export const PAPER_CONTENT = [
     section: "abstract",
     type: "abstract",
     paragraphs: [
-      "Abstract—Stroke is a leading cause of long-term disability, and impaired hand function limits independence in daily activities and requires prolonged, repetitive therapy. Robotic hand exoskeletons can deliver such therapy at consistent intensity, but many commercial systems are expensive and complex, which puts them out of reach for patients in low-resource and home settings. This paper presents a low-cost, active hand exoskeleton for stroke rehabilitation, built from an ESP32, a PCA9685 servo driver, five MG90S servos, and a 3D-printed PLA frame, with one servo driving each finger through a linkage. A flex sensor measures finger bending and a Python graphical interface provides independent finger control, an automatic grasp-and-release cycle, and position monitoring. In a feasibility test on one healthy volunteer with a relaxed hand, the servos reached the commanded angles within the set limits and produced repeated grasp-and-release motion of all five fingers. The delay between a command and the flex-sensor response averaged about 176 ms over 12 trials on the index finger, although the usable sensor range was narrow (about 250 ADC counts) and noisy. The servos moved a relaxed hand but delivered low fingertip force. The prototype cost 4,812 taka. Tracking accuracy, fingertip force, and clinical performance were not evaluated, and sensor-driven leader-follower control remains future work. The results show the feasibility of an accessible platform for repetitive hand rehabilitation.",
-      "Index Terms—Assistive device, flex sensor, hand exoskeleton, low-cost, servo actuation, stroke rehabilitation.",
+      "Abstract—Stroke is a leading cause of long-term disability, and impaired hand function often limits activities of daily living and requires prolonged, repetitive therapy. Robotic hand exoskeletons can deliver such therapy with consistent repetition, but many existing systems are expensive and complex for low-resource and home settings. This paper presents the design and preliminary bench evaluation of a low-cost five-finger assistive hand exoskeleton built from an ESP32, a PCA9685 servo driver, five MG90S servos, and a 3D-printed PLA linkage mechanism, with one servo driving each finger. A flex-sensor circuit was characterized for finger-bending measurement, and a Python graphical interface provided manual per-finger control, an automatic grasp-and-release cycle, and commanded servo-position monitoring. In a bench test on one healthy volunteer with a relaxed left hand, manual commands and the automatic cycle drove all five fingers through repeated grasp-and-release motion within the commanded servo limits. The command-to-sensor-response latency averaged about 176 ms over 12 index-finger trials (range 121–208 ms), while the usable flex-sensor span was narrow (about 250 ADC counts over the tested range) and noisy. The servos moved the relaxed hand, but fingertip force was not measured and the observed output force was low. The prototype electronics and mechanical parts cost BDT 4,812, excluding the power supply and wiring. Tracking accuracy, fingertip force, and clinical performance were not evaluated, and sensor-driven leader-follower control remains future work. These results indicate bench-level feasibility of a low-cost prototype platform for assisted repetitive hand-motion exercises, pending sensor-driven control validation and clinical testing.",
+      "Index Terms—Assistive hand exoskeleton, flex sensor characterization, low-cost prototype, servo actuation, stroke rehabilitation.",
     ],
   },
   {
